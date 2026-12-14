@@ -2,13 +2,14 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Deberes del Hogar — Debbie &amp; Estuardo</title>
 
-  <!-- Soporte para Logo y App Móvil (PWA / Pantalla de Inicio) -->
+  <!-- Meta tags para App Móvil (PWA / iOS / Android) -->
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="apple-touch-icon" href="logo.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Deberes del Hogar" />
   <meta name="theme-color" content="#ffffff" />
@@ -27,14 +28,14 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
           },
           colors: {
             cream: '#FAF9F6',
-            debbie: '#9e3f6e',
-            debbieHover: '#84325b',
-            estuardo: '#1d56d8',
-            estuardoHover: '#1644b0',
+            debbie: '#9d3b68',
+            debbieHover: '#842f56',
+            estuardo: '#1d4ed8',
+            estuardoHover: '#173fb0',
           }
         }
       }
@@ -45,13 +46,14 @@
     body {
       background-color: #FAF9F6;
       color: #1F2937;
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     /* Scrollbar limpio para la matriz */
     .matrix-scroll::-webkit-scrollbar {
-      height: 8px;
-      width: 8px;
+      height: 6px;
+      width: 6px;
     }
     .matrix-scroll::-webkit-scrollbar-track {
       background: #F3F2EE;
@@ -73,157 +75,228 @@
       scrollbar-width: none;
     }
 
-    /* Sombra sutil en columna fija al hacer scroll */
+    /* Columna fija en matriz */
     .sticky-col {
       position: sticky;
       left: 0;
       z-index: 20;
-      box-shadow: 2px 0 6px -2px rgba(0, 0, 0, 0.06);
+      box-shadow: 2px 0 6px -2px rgba(0, 0, 0, 0.07);
     }
 
-    /* Animación suave para modales y vistas */
+    /* Truncado a 2 líneas para nombres en móvil */
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Animaciones suaves */
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-fade-in {
-      animation: fadeIn 0.2s ease-out forwards;
+      animation: fadeIn 0.18s ease-out forwards;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-debbie/20">
+<body class="min-h-screen flex flex-col antialiased selection:bg-debbie/20 pb-20 sm:pb-6">
 
-  <!-- Barra Superior / Encabezado -->
-  <header class="bg-white border-b border-stone-200/80 sticky top-0 z-30 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+  <!-- ========================================== -->
+  <!-- ENCABEZADO COMPACTO (NO STICKY EN MÓVIL)   -->
+  <!-- ========================================== -->
+  <header class="bg-white border-b border-stone-200/70">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3.5">
 
-        <!-- Logo y Selector de Mes -->
-        <div class="flex flex-wrap items-center justify-between lg:justify-start gap-3">
-          <div class="flex items-center gap-3">
-            <!-- Logo con fallback SVG limpio -->
-            <div class="w-11 h-11 rounded-xl overflow-hidden bg-stone-50 border border-stone-200/80 flex items-center justify-center shadow-xs shrink-0">
-              <img
-                id="app-logo-img"
-                src="logo.png"
-                alt="Deberes del Hogar"
-                class="w-full h-full object-cover"
-                onerror="this.style.display='none'; document.getElementById('app-logo-fallback').classList.remove('hidden');"
-              />
-              <svg id="app-logo-fallback" class="hidden w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M5 14.5L16 5L27 14.5V26C27 26.8284 26.3284 27.5 25.5 27.5H6.5C5.67157 27.5 5 26.8284 5 26V14.5Z" fill="#9e3f6e" fill-opacity="0.14" stroke="#9e3f6e" stroke-width="2" stroke-linejoin="round"/>
-                <path d="M11.5 17.5L14.8 20.8L21 14" stroke="#1d56d8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div>
-              <h1 class="text-lg sm:text-xl font-bold text-stone-800 leading-tight">Deberes del Hogar</h1>
-              <p class="text-xs text-stone-500 flex items-center gap-1.5 mt-0.5">
-                <span id="sync-indicator" class="inline-block w-2 h-2 rounded-full bg-amber-400"></span>
-                <span id="sync-text">Conectando...</span>
-              </p>
-            </div>
+      <!-- Fila 1: Logo + Título + Selector de Mes + Acción Escritorio -->
+      <div class="flex items-center justify-between gap-2">
+        <!-- Logo y Título -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl overflow-hidden bg-stone-50 border border-stone-200/80 flex items-center justify-center shrink-0">
+            <img
+              id="app-logo-img"
+              src="logo.png"
+              alt="Deberes del Hogar"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; document.getElementById('app-logo-fallback').classList.remove('hidden');"
+            />
+            <svg id="app-logo-fallback" class="hidden w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M5 14.5L16 5L27 14.5V26C27 26.8284 26.3284 27.5 25.5 27.5H6.5C5.67157 27.5 5 26.8284 5 26V14.5Z" fill="#9d3b68" fill-opacity="0.14" stroke="#9d3b68" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M11.5 17.5L14.8 20.8L21 14" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </div>
-
-          <!-- Selector de Mes y Año -->
-          <div class="flex items-center bg-stone-100 rounded-xl p-1 border border-stone-200/80">
-            <button id="btn-prev-month" class="p-2 text-stone-600 hover:text-stone-900 hover:bg-white rounded-lg transition" title="Mes anterior" aria-label="Mes anterior">
-              <i class="fa-solid fa-chevron-left text-xs"></i>
-            </button>
-            <div class="px-3 py-1 text-sm font-semibold text-stone-800 min-w-[140px] text-center capitalize" id="current-month-label">
-              --
-            </div>
-            <button id="btn-next-month" class="p-2 text-stone-600 hover:text-stone-900 hover:bg-white rounded-lg transition" title="Mes siguiente" aria-label="Mes siguiente">
-              <i class="fa-solid fa-chevron-right text-xs"></i>
-            </button>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-lg font-bold text-stone-800 leading-tight truncate">Deberes del Hogar</h1>
+            <p class="text-[11px] text-stone-500 flex items-center gap-1.5 leading-none mt-0.5">
+              <span id="sync-indicator" class="inline-block w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+              <span id="sync-text" class="truncate">Conectando...</span>
+            </p>
           </div>
         </div>
 
-        <!-- Marcador Debbie vs Estuardo + Acciones -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-          <!-- Marcador compacto -->
-          <div class="flex-1 sm:flex-initial bg-stone-50 border border-stone-200/80 rounded-xl px-3.5 py-2 min-w-[240px]">
-            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
-              <div class="flex items-center gap-1.5">
-                <span class="w-5 h-5 rounded-md bg-debbie text-white inline-flex items-center justify-center text-[11px] font-bold">D</span>
-                <span class="text-stone-700">Debbie: <strong id="score-debbie" class="text-debbie text-sm">0</strong></span>
-              </div>
-              <span class="text-[11px] text-stone-400 font-medium" id="score-total">0 total</span>
-              <div class="flex items-center gap-1.5">
-                <span class="text-stone-700">Estuardo: <strong id="score-estuardo" class="text-estuardo text-sm">0</strong></span>
-                <span class="w-5 h-5 rounded-md bg-estuardo text-white inline-flex items-center justify-center text-[11px] font-bold">E</span>
-              </div>
+        <!-- Selector de Mes + Botón Registrar (solo escritorio) -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="flex items-center bg-stone-100 rounded-xl p-0.5 border border-stone-200/70">
+            <button id="btn-prev-month" class="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center text-stone-600 hover:text-stone-900 hover:bg-white rounded-lg transition" title="Mes anterior" aria-label="Mes anterior">
+              <i class="fa-solid fa-chevron-left text-[11px]"></i>
+            </button>
+            <div class="px-1.5 sm:px-3 text-xs sm:text-sm font-semibold text-stone-800 min-w-[82px] sm:min-w-[138px] text-center capitalize" id="current-month-label">
+              --
             </div>
-            <!-- Barra de balance -->
-            <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden flex">
-              <div id="bar-debbie" class="h-full bg-debbie transition-all duration-500" style="width: 50%"></div>
-              <div id="bar-estuardo" class="h-full bg-estuardo transition-all duration-500" style="width: 50%"></div>
-            </div>
+            <button id="btn-next-month" class="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center text-stone-600 hover:text-stone-900 hover:bg-white rounded-lg transition" title="Mes siguiente" aria-label="Mes siguiente">
+              <i class="fa-solid fa-chevron-right text-[11px]"></i>
+            </button>
           </div>
 
-          <!-- Botones de acción -->
-          <div class="flex items-center gap-2">
-            <button id="btn-quick-add" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-stone-900 hover:bg-stone-800 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-sm transition active:scale-[0.98]">
-              <i class="fa-solid fa-plus text-xs"></i>
-              <span>Registrar</span>
-            </button>
-            <button id="btn-export-csv" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-stone-50 text-stone-700 border border-stone-200 text-sm font-medium px-3.5 py-2.5 rounded-xl shadow-sm transition active:scale-[0.98]" title="Exportar mes a CSV">
-              <i class="fa-solid fa-file-csv text-stone-500"></i>
-              <span class="hidden sm:inline">CSV</span>
-            </button>
-          </div>
+          <button id="btn-quick-add" class="hidden sm:inline-flex items-center justify-center gap-1.5 bg-stone-900 hover:bg-stone-800 text-white text-sm font-medium px-3.5 py-2 rounded-xl shadow-xs transition active:scale-[0.98]">
+            <i class="fa-solid fa-plus text-xs"></i>
+            <span>Registrar</span>
+          </button>
         </div>
       </div>
 
-      <!-- Navegación por Pestañas -->
-      <nav class="mt-4 -mb-4 flex space-x-1 overflow-x-auto no-scrollbar border-t border-stone-100 pt-2" aria-label="Vistas">
-        <button data-tab="matrix" class="tab-btn active whitespace-nowrap px-4 py-2.5 text-sm font-semibold rounded-t-xl border-b-2 border-stone-900 text-stone-900 transition flex items-center gap-2">
-          <i class="fa-solid fa-table-cells"></i>
-          <span>Matriz Mensual</span>
-        </button>
-        <button data-tab="radar" class="tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-medium rounded-t-xl border-b-2 border-transparent text-stone-500 hover:text-stone-800 transition flex items-center gap-2">
-          <i class="fa-solid fa-bullseye"></i>
-          <span>Pendientes</span>
-          <span id="badge-overdue" class="hidden ml-1 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-red-100 text-red-700">0</span>
-        </button>
-        <button data-tab="history" class="tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-medium rounded-t-xl border-b-2 border-transparent text-stone-500 hover:text-stone-800 transition flex items-center gap-2">
-          <i class="fa-solid fa-clock-rotate-left"></i>
-          <span>Historial y Comentarios</span>
-        </button>
-        <button data-tab="stats" class="tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-medium rounded-t-xl border-b-2 border-transparent text-stone-500 hover:text-stone-800 transition flex items-center gap-2">
-          <i class="fa-solid fa-chart-pie"></i>
-          <span>Estadísticas y Tareas</span>
-        </button>
-      </nav>
+      <!-- Fila 2: Barra ultra compacta de balance Debbie vs Estuardo -->
+      <div class="mt-2 sm:mt-2.5 flex items-center gap-2.5 bg-stone-50/90 border border-stone-200/70 rounded-xl px-2.5 py-1.5">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span class="w-5 h-5 rounded-md bg-debbie text-white inline-flex items-center justify-center text-[10px] font-bold">D</span>
+          <span class="text-xs font-bold text-debbie" id="score-debbie">0</span>
+        </div>
+
+        <div class="flex-1 flex flex-col gap-0.5">
+          <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden flex">
+            <div id="bar-debbie" class="h-full bg-debbie transition-all duration-500" style="width: 50%"></div>
+            <div id="bar-estuardo" class="h-full bg-estuardo transition-all duration-500" style="width: 50%"></div>
+          </div>
+        </div>
+
+        <span class="hidden sm:inline text-[11px] text-stone-400 font-medium shrink-0" id="score-total">0 total</span>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span class="text-xs font-bold text-estuardo" id="score-estuardo">0</span>
+          <span class="w-5 h-5 rounded-md bg-estuardo text-white inline-flex items-center justify-center text-[10px] font-bold">E</span>
+        </div>
+      </div>
     </div>
   </header>
 
-  <!-- Contenido Principal -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+  <!-- ========================================== -->
+  <!-- BARRA DE PESTAÑAS FIJA (STICKY TOP)        -->
+  <!-- ========================================== -->
+  <nav class="bg-white/95 backdrop-blur-sm border-b border-stone-200/90 sticky top-0 z-30 shadow-xs" aria-label="Vistas">
+    <div class="max-w-7xl mx-auto px-1 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-5 sm:flex sm:space-x-1">
+        <button data-tab="radar" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 py-2 sm:py-2.5 sm:px-4 text-[11px] sm:text-sm font-medium border-b-2 border-transparent text-stone-500 hover:text-stone-800 transition relative">
+          <span class="relative inline-flex items-center">
+            <i class="fa-solid fa-bullseye text-xs sm:text-sm"></i>
+            <span id="badge-overdue-mobile" class="hidden sm:hidden absolute -top-1.5 -right-2.5 min-w-[15px] h-[15px] px-1 text-[9px] font-bold rounded-full bg-red-500 text-white flex items-center justify-center leading-none">0</span>
+          </span>
+          <span class="truncate">Pendientes</span>
+          <span id="badge-overdue" class="hidden sm:inline-flex px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-red-100 text-red-700 leading-none">0</span>
+        </button>
+
+        <button data-tab="matrix" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 py-2 sm:py-2.5 sm:px-4 text-[11px] sm:text-sm font-medium border-b-2 border-transparent text-stone-500 hover:text-stone-800 transition">
+          <i class="fa-solid fa-table-cells text-xs sm:text-sm"></i>
+          <span class="truncate">Matriz</span>
+        </button>
+
+        <button data-tab="history" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 py-2 sm:py-2.5 sm:px-4 text-[11px] sm:text-sm font-medium border-b-2 border-transparent text-stone-500 hover:text-stone-800 transition">
+          <i class="fa-solid fa-clock-rotate-left text-xs sm:text-sm"></i>
+          <span class="truncate">Historial</span>
+        </button>
+
+        <button data-tab="stats" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 py-2 sm:py-2.5 sm:px-4 text-[11px] sm:text-sm font-medium border-b-2 border-transparent text-stone-500 hover:text-stone-800 transition">
+          <i class="fa-solid fa-chart-pie text-xs sm:text-sm"></i>
+          <span class="truncate">Stats</span>
+        </button>
+
+        <button data-tab="tasks" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 py-2 sm:py-2.5 sm:px-4 text-[11px] sm:text-sm font-medium border-b-2 border-transparent text-stone-500 hover:text-stone-800 transition">
+          <i class="fa-solid fa-sliders text-xs sm:text-sm"></i>
+          <span class="truncate">Tareas</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========================================== -->
+  <!-- CONTENIDO PRINCIPAL                        -->
+  <!-- ========================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-3.5 sm:py-5">
 
     <!-- ========================================== -->
-    <!-- PESTAÑA 1: MATRIZ MENSUAL                  -->
+    <!-- PESTAÑA 1: PENDIENTES (MODO RÁPIDO MÓVIL)  -->
     <!-- ========================================== -->
-    <section id="view-matrix" class="tab-view animate-fade-in">
-      <!-- Controles de Filtro -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-        <div class="flex flex-wrap items-center gap-1.5" id="matrix-freq-filters">
-          <button data-freq="all" class="freq-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-800 text-white ring-2 ring-stone-800 ring-offset-1 transition">Todas</button>
-          <button data-freq="diario" class="freq-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#DCFCE7] text-[#166534] border border-[#86EFAC] hover:opacity-90 transition">Diario</button>
-          <button data-freq="dos_veces_semana" class="freq-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#FFEDD5] text-[#9A3412] border border-[#FDBA74] hover:opacity-90 transition">2x/semana</button>
-          <button data-freq="semanal" class="freq-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#FEE2E2] text-[#991B1B] border border-[#FCA5A5] hover:opacity-90 transition">Semanal</button>
-          <button data-freq="dos_veces_mes" class="freq-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#EDE9FE] text-[#5B21B6] border border-[#C4B5FD] hover:opacity-90 transition">2x/mes</button>
-          <button data-freq="mensual" class="freq-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#DBEAFE] text-[#1E40AF] border border-[#93C5FD] hover:opacity-90 transition">Mensual</button>
+    <section id="view-radar" class="tab-view hidden animate-fade-in space-y-4">
+      <!-- Mini resumen compacto -->
+      <div class="grid grid-cols-3 gap-2 sm:gap-4">
+        <div class="bg-white rounded-xl sm:rounded-2xl p-2.5 sm:p-4 border border-red-200/80 shadow-xs flex items-center justify-between">
+          <div>
+            <p class="text-[10px] sm:text-xs font-semibold uppercase tracking-wide text-red-600">Toca hoy</p>
+            <p class="text-lg sm:text-2xl font-bold text-stone-800 leading-tight mt-0.5" id="radar-count-overdue">0</p>
+          </div>
+          <div class="w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-bell text-xs sm:text-base"></i>
+          </div>
         </div>
-
-        <div class="relative w-full sm:w-64">
-          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
-          <input type="text" id="matrix-search" placeholder="Buscar tarea..." class="w-full pl-8 pr-3 py-2 text-sm bg-white border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-stone-400/50" />
+        <div class="bg-white rounded-xl sm:rounded-2xl p-2.5 sm:p-4 border border-amber-200/80 shadow-xs flex items-center justify-between">
+          <div>
+            <p class="text-[10px] sm:text-xs font-semibold uppercase tracking-wide text-amber-600">Próximas</p>
+            <p class="text-lg sm:text-2xl font-bold text-stone-800 leading-tight mt-0.5" id="radar-count-soon">0</p>
+          </div>
+          <div class="w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-hourglass-half text-xs sm:text-base"></i>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl sm:rounded-2xl p-2.5 sm:p-4 border border-emerald-200/80 shadow-xs flex items-center justify-between">
+          <div>
+            <p class="text-[10px] sm:text-xs font-semibold uppercase tracking-wide text-emerald-600">Al día</p>
+            <p class="text-lg sm:text-2xl font-bold text-stone-800 leading-tight mt-0.5" id="radar-count-ok">0</p>
+          </div>
+          <div class="w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-circle-check text-xs sm:text-base"></i>
+          </div>
         </div>
       </div>
 
-      <!-- Contenedor de la Tabla -->
-      <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm overflow-hidden">
-        <div class="overflow-x-auto matrix-scroll">
+      <!-- Listas agrupadas -->
+      <div id="radar-container" class="space-y-5">
+        <!-- Generado dinámicamente -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PESTAÑA 2: MATRIZ MENSUAL                  -->
+    <!-- ========================================== -->
+    <section id="view-matrix" class="tab-view hidden animate-fade-in">
+      <!-- Controles de Filtro (Compactos en móvil) -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="matrix-freq-filters">
+          <button data-freq="all" class="freq-filter-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-stone-800 text-white ring-2 ring-stone-800 ring-offset-1 transition">Todas</button>
+          <button data-freq="diario" class="freq-filter-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-medium bg-[#dcfce7] text-[#166534] border border-[#86efac] transition">Diario</button>
+          <button data-freq="dos_veces_semana" class="freq-filter-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-medium bg-[#ffedd5] text-[#9a3412] border border-[#fdba74] transition">2x/sem</button>
+          <button data-freq="semanal" class="freq-filter-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-medium bg-[#fee2e2] text-[#991b1b] border border-[#fca5a5] transition">Semanal</button>
+          <button data-freq="dos_veces_mes" class="freq-filter-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-medium bg-[#ede9fe] text-[#5b21b6] border border-[#c4b5fd] transition">2x/mes</button>
+          <button data-freq="mensual" class="freq-filter-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-medium bg-[#dbeafe] text-[#1e40af] border border-[#93c5fd] transition">Mensual</button>
+        </div>
+
+        <div class="relative w-full sm:w-56">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
+          <input type="text" id="matrix-search" placeholder="Buscar tarea..." class="w-full pl-8 pr-3 py-1.5 text-xs sm:text-sm bg-white border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-stone-400/50" />
+        </div>
+      </div>
+
+      <!-- Mini leyenda de colores solo en móvil -->
+      <div class="sm:hidden flex flex-wrap items-center gap-x-3 gap-y-1 mb-2 px-1 text-[10px] text-stone-500">
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#86efac] inline-block"></span>Diario</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#fdba74] inline-block"></span>2x/sem</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#fca5a5] inline-block"></span>Semanal</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#c4b5fd] inline-block"></span>2x/mes</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#93c5fd] inline-block"></span>Mensual</span>
+      </div>
+
+      <!-- Tabla de la Matriz -->
+      <div class="bg-white rounded-2xl border border-stone-200/90 shadow-xs overflow-hidden">
+        <div id="matrix-scroll-container" class="overflow-x-auto matrix-scroll">
           <table class="w-full border-collapse text-left" id="matrix-table">
             <thead>
               <tr id="matrix-header-row" class="bg-stone-50 border-b border-stone-200 text-xs font-semibold text-stone-600">
@@ -235,57 +308,16 @@
             </tbody>
           </table>
         </div>
+
         <!-- Leyenda inferior -->
-        <div class="px-4 py-3 bg-stone-50/70 border-t border-stone-200/80 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500">
-          <div class="flex flex-wrap items-center gap-4">
-            <span class="flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-debbie text-white inline-flex items-center justify-center text-[10px] font-bold">D</span> Debbie</span>
-            <span class="flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-estuardo text-white inline-flex items-center justify-center text-[10px] font-bold">E</span> Estuardo</span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-white inline-block"></span> Tiene comentario</span>
-            <span class="flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-stone-200/70 border border-stone-300 inline-block"></span> Fin de semana</span>
+        <div class="px-3 sm:px-4 py-2.5 bg-stone-50/70 border-t border-stone-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-stone-500">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="flex items-center gap-1"><span class="w-4 h-4 rounded bg-debbie text-white inline-flex items-center justify-center text-[10px] font-bold">D</span> Debbie</span>
+            <span class="flex items-center gap-1"><span class="w-4 h-4 rounded bg-estuardo text-white inline-flex items-center justify-center text-[10px] font-bold">E</span> Estuardo</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-white inline-block"></span> Comentario</span>
           </div>
-          <span class="text-stone-400">Haz clic en cualquier celda para registrar o editar</span>
+          <span class="text-stone-400 hidden sm:inline">Toca cualquier celda para registrar o editar</span>
         </div>
-      </div>
-    </section>
-
-    <!-- ========================================== -->
-    <!-- PESTAÑA 2: PENDIENTES (RADAR INTELIGENTE)  -->
-    <!-- ========================================== -->
-    <section id="view-radar" class="tab-view hidden animate-fade-in space-y-6">
-      <!-- Resumen rápido del radar -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-white rounded-2xl p-4 border border-red-200/80 shadow-sm flex items-center justify-between">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-red-600">Atrasadas / Toca hoy</p>
-            <p class="text-2xl font-bold text-stone-800 mt-1" id="radar-count-overdue">0</p>
-          </div>
-          <div class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center">
-            <i class="fa-solid fa-bell text-lg"></i>
-          </div>
-        </div>
-        <div class="bg-white rounded-2xl p-4 border border-amber-200/80 shadow-sm flex items-center justify-between">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-amber-600">Próximas</p>
-            <p class="text-2xl font-bold text-stone-800 mt-1" id="radar-count-soon">0</p>
-          </div>
-          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
-            <i class="fa-solid fa-hourglass-half text-lg"></i>
-          </div>
-        </div>
-        <div class="bg-white rounded-2xl p-4 border border-emerald-200/80 shadow-sm flex items-center justify-between">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Al día</p>
-            <p class="text-2xl font-bold text-stone-800 mt-1" id="radar-count-ok">0</p>
-          </div>
-          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-            <i class="fa-solid fa-circle-check text-lg"></i>
-          </div>
-        </div>
-      </div>
-
-      <!-- Listas agrupadas -->
-      <div id="radar-container" class="space-y-6">
-        <!-- Generado dinámicamente -->
       </div>
     </section>
 
@@ -293,77 +325,110 @@
     <!-- PESTAÑA 3: HISTORIAL Y COMENTARIOS         -->
     <!-- ========================================== -->
     <section id="view-history" class="tab-view hidden animate-fade-in">
-      <!-- Filtros del historial -->
-      <div class="bg-white rounded-2xl p-4 border border-stone-200/80 shadow-sm mb-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+      <div class="bg-white rounded-2xl p-3 sm:p-4 border border-stone-200/80 shadow-xs mb-3.5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5">
         <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex rounded-xl bg-stone-100 p-1">
-            <button data-person="all" class="hist-person-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-stone-800 shadow-sm transition">Todos</button>
-            <button data-person="D" class="hist-person-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 hover:text-debbie transition">Debbie (D)</button>
-            <button data-person="E" class="hist-person-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 hover:text-estuardo transition">Estuardo (E)</button>
+          <div class="inline-flex rounded-xl bg-stone-100 p-0.5">
+            <button data-person="all" class="hist-person-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-stone-800 shadow-xs transition">Todos</button>
+            <button data-person="D" class="hist-person-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 hover:text-debbie transition">Debbie</button>
+            <button data-person="E" class="hist-person-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 hover:text-estuardo transition">Estuardo</button>
           </div>
 
           <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-medium text-stone-700 cursor-pointer select-none hover:bg-stone-100 transition">
             <input type="checkbox" id="hist-only-comments" class="rounded text-stone-800 focus:ring-0" />
-            <span>Solo con comentarios</span>
+            <span>Con comentarios</span>
           </label>
         </div>
 
         <div class="relative w-full md:w-72">
           <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
-          <input type="text" id="hist-search" placeholder="Buscar por tarea o comentario..." class="w-full pl-8 pr-3 py-2 text-sm bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-stone-400/50" />
+          <input type="text" id="hist-search" placeholder="Buscar tarea, fecha o comentario..." class="w-full pl-8 pr-3 py-2 text-xs sm:text-sm bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-stone-400/50" />
         </div>
       </div>
 
-      <!-- Lista cronológica -->
-      <div id="history-list" class="space-y-3">
+      <div id="history-list" class="space-y-2.5">
         <!-- Generado dinámicamente -->
       </div>
     </section>
 
     <!-- ========================================== -->
-    <!-- PESTAÑA 4: ESTADÍSTICAS Y CONFIGURACIÓN    -->
+    <!-- PESTAÑA 4: STATS (ESTADÍSTICAS + CSV)      -->
     <!-- ========================================== -->
-    <section id="view-stats" class="tab-view hidden animate-fade-in space-y-6">
-      <!-- Gráficas del mes -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Desglose por frecuencia -->
-        <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm">
-          <h3 class="text-base font-bold text-stone-800 mb-1">Desglose por Frecuencia</h3>
-          <p class="text-xs text-stone-500 mb-4">Comparativa de Debbie vs Estuardo en el mes seleccionado</p>
-          <div id="stats-freq-bars" class="space-y-4">
-            <!-- Generado dinámicamente -->
-          </div>
+    <section id="view-stats" class="tab-view hidden animate-fade-in space-y-4 sm:space-y-5">
+      <!-- Tarjetas de resumen del mes -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white rounded-2xl p-4 border border-stone-200/80 shadow-xs">
+          <p class="text-xs text-stone-500 font-medium">Total del mes</p>
+          <p class="text-2xl font-bold text-stone-800 mt-1" id="stat-month-total">0</p>
         </div>
-
-        <!-- Tareas más y menos realizadas -->
-        <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm flex flex-col justify-between gap-5">
-          <div>
-            <h3 class="text-base font-bold text-stone-800 mb-1">Top Tareas del Mes</h3>
-            <p class="text-xs text-stone-500 mb-3">Las más completadas en este periodo</p>
-            <div id="stats-top-tasks" class="space-y-2.5"></div>
-          </div>
-          <div class="pt-4 border-t border-stone-100">
-            <h4 class="text-sm font-bold text-stone-700 mb-2">Sin registrar este mes</h4>
-            <div id="stats-zero-tasks" class="flex flex-wrap gap-1.5"></div>
+        <div class="bg-white rounded-2xl p-4 border border-stone-200/80 shadow-xs">
+          <p class="text-xs text-stone-500 font-medium">Debbie vs Estuardo</p>
+          <p class="text-lg font-bold mt-1">
+            <span class="text-debbie" id="stat-pct-d">0%</span>
+            <span class="text-stone-300 mx-1">/</span>
+            <span class="text-estuardo" id="stat-pct-e">0%</span>
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-stone-200/80 shadow-xs">
+          <p class="text-xs text-stone-500 font-medium">Día más activo</p>
+          <p class="text-sm sm:text-base font-bold text-stone-800 mt-1.5 truncate" id="stat-best-day">--</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-stone-200/80 shadow-xs flex flex-col justify-between">
+          <p class="text-xs text-stone-500 font-medium">Exportar datos</p>
+          <div class="flex items-center gap-1.5 mt-2">
+            <button id="btn-export-csv-month" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium px-2.5 py-1.5 rounded-lg transition">
+              <i class="fa-solid fa-file-csv"></i>
+              <span>Mes</span>
+            </button>
+            <button id="btn-export-csv-all" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-medium px-2.5 py-1.5 rounded-lg transition">
+              <i class="fa-solid fa-download"></i>
+              <span>Todo</span>
+            </button>
           </div>
         </div>
       </div>
 
-      <!-- Gestión de Tareas del Hogar -->
-      <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm">
+      <!-- Gráficas -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-xs">
+          <h3 class="text-sm sm:text-base font-bold text-stone-800 mb-0.5">Desglose por Frecuencia</h3>
+          <p class="text-xs text-stone-500 mb-4">Comparativa de Debbie vs Estuardo en el mes</p>
+          <div id="stats-freq-bars" class="space-y-3.5">
+            <!-- Generado dinámicamente -->
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-xs flex flex-col justify-between gap-4">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-stone-800 mb-0.5">Top Tareas del Mes</h3>
+            <p class="text-xs text-stone-500 mb-3">Las más completadas en este periodo</p>
+            <div id="stats-top-tasks" class="space-y-2.5"></div>
+          </div>
+          <div class="pt-3.5 border-t border-stone-100">
+            <h4 class="text-xs sm:text-sm font-bold text-stone-700 mb-2">Sin registrar este mes</h4>
+            <div id="stats-zero-tasks" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PESTAÑA 5: TAREAS (GESTIÓN Y EDICIÓN)      -->
+    <!-- ========================================== -->
+    <section id="view-tasks" class="tab-view hidden animate-fade-in">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-xs">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
-            <h3 class="text-base font-bold text-stone-800">Configuración de Tareas del Hogar</h3>
-            <p class="text-xs text-stone-500">Agrega, edita o elimina tareas. Los cambios se sincronizan en tiempo real.</p>
+            <h3 class="text-base font-bold text-stone-800">Gestionar Tareas del Hogar</h3>
+            <p class="text-xs text-stone-500">Agrega, edita nombre o frecuencia, reordena o elimina tareas. Todo se sincroniza al instante.</p>
           </div>
-          <button id="btn-new-task" class="inline-flex items-center justify-center gap-2 bg-stone-900 hover:bg-stone-800 text-white text-sm font-medium px-4 py-2 rounded-xl transition">
+          <button id="btn-new-task" class="inline-flex items-center justify-center gap-2 bg-stone-900 hover:bg-stone-800 text-white text-sm font-medium px-4 py-2 rounded-xl transition active:scale-[0.98]">
             <i class="fa-solid fa-plus text-xs"></i>
-            <span>Nueva Tarea</span>
+            <span>Nueva tarea</span>
           </button>
         </div>
 
-        <div id="config-tasks-list" class="divide-y divide-stone-100">
-          <!-- Generado dinámicamente -->
+        <div id="config-tasks-list" class="space-y-4">
+          <!-- Generado dinámicamente agrupado por frecuencia -->
         </div>
       </div>
     </section>
@@ -371,16 +436,23 @@
   </main>
 
   <!-- ========================================== -->
+  <!-- BOTÓN FLOTANTE (FAB) SOLO EN MÓVIL         -->
+  <!-- ========================================== -->
+  <button id="btn-fab-add" class="sm:hidden fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-stone-900 hover:bg-stone-800 text-white shadow-lg flex items-center justify-center text-xl active:scale-95 transition" aria-label="Registrar tarea">
+    <i class="fa-solid fa-plus"></i>
+  </button>
+
+  <!-- ========================================== -->
   <!-- MODAL: REGISTRAR / EDITAR COMPLETADO       -->
   <!-- ========================================== -->
-  <div id="modal-log" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/40 backdrop-blur-xs">
+  <div id="modal-log" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/45 backdrop-blur-xs">
     <div class="bg-white rounded-2xl max-w-md w-full shadow-xl border border-stone-200 overflow-hidden animate-fade-in">
-      <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between bg-stone-50/60">
-        <div>
+      <div class="px-5 py-3.5 border-b border-stone-100 flex items-center justify-between bg-stone-50/70">
+        <div class="min-w-0 pr-2">
           <h3 id="modal-log-title" class="text-base font-bold text-stone-800">Registrar Tarea</h3>
-          <p id="modal-log-subtitle" class="text-xs text-stone-500 mt-0.5"></p>
+          <p id="modal-log-subtitle" class="text-xs text-stone-500 mt-0.5 truncate"></p>
         </div>
-        <button id="btn-close-log-modal" class="w-8 h-8 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-200/60 flex items-center justify-center transition">
+        <button id="btn-close-log-modal" class="w-8 h-8 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-200/60 flex items-center justify-center transition shrink-0">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -388,15 +460,11 @@
       <form id="form-log" class="p-5 space-y-4">
         <input type="hidden" id="log-id" />
 
-        <!-- Selector de Tarea (visible en registro rápido) -->
         <div id="log-task-select-wrapper">
           <label class="block text-xs font-semibold text-stone-600 mb-1.5">Tarea</label>
-          <select id="log-task-id" required class="w-full px-3 py-2.5 text-sm bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-stone-400/50">
-            <!-- Opciones generadas dinámicamente -->
-          </select>
+          <select id="log-task-id" required class="w-full px-3 py-2.5 text-sm bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-stone-400/50"></select>
         </div>
 
-        <!-- Selección de Persona -->
         <div>
           <label class="block text-xs font-semibold text-stone-600 mb-1.5">¿Quién la completó?</label>
           <div class="grid grid-cols-2 gap-3">
@@ -417,10 +485,9 @@
           </div>
         </div>
 
-        <!-- Fecha y Hora -->
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-stone-600 mb-1.5">Fecha de completado</label>
+            <label class="block text-xs font-semibold text-stone-600 mb-1.5">Fecha</label>
             <input type="date" id="log-date" required class="w-full px-3 py-2 text-sm bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-stone-400/50" />
           </div>
           <div>
@@ -429,21 +496,19 @@
           </div>
         </div>
 
-        <!-- Comentario -->
         <div>
-          <label class="block text-xs font-semibold text-stone-600 mb-1.5">Comentario o nota (opcional)</label>
+          <label class="block text-xs font-semibold text-stone-600 mb-1.5">Comentario (opcional)</label>
           <textarea id="log-comment" rows="3" placeholder="Ej. Se terminó el jabón, falta cambiar filtro..." class="w-full px-3 py-2 text-sm bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-stone-400/50 resize-none"></textarea>
         </div>
 
-        <!-- Botones -->
-        <div class="flex items-center justify-between pt-2">
+        <div class="flex items-center justify-between pt-1">
           <button type="button" id="btn-delete-log" class="hidden text-xs font-semibold text-red-600 hover:text-red-700 hover:bg-red-50 px-3 py-2 rounded-xl transition flex items-center gap-1.5">
             <i class="fa-solid fa-trash-can"></i>
             <span>Eliminar</span>
           </button>
           <div class="flex items-center gap-2 ml-auto">
             <button type="button" id="btn-cancel-log" class="px-4 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100 rounded-xl transition">Cancelar</button>
-            <button type="submit" class="px-5 py-2 text-sm font-semibold text-white bg-stone-900 hover:bg-stone-800 rounded-xl shadow-sm transition">Guardar</button>
+            <button type="submit" class="px-5 py-2 text-sm font-semibold text-white bg-stone-900 hover:bg-stone-800 rounded-xl shadow-xs transition">Guardar</button>
           </div>
         </div>
       </form>
@@ -453,9 +518,9 @@
   <!-- ========================================== -->
   <!-- MODAL: CREAR / EDITAR TAREA                -->
   <!-- ========================================== -->
-  <div id="modal-task" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/40 backdrop-blur-xs">
+  <div id="modal-task" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/45 backdrop-blur-xs">
     <div class="bg-white rounded-2xl max-w-md w-full shadow-xl border border-stone-200 overflow-hidden animate-fade-in">
-      <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between bg-stone-50/60">
+      <div class="px-5 py-3.5 border-b border-stone-100 flex items-center justify-between bg-stone-50/70">
         <h3 id="modal-task-title" class="text-base font-bold text-stone-800">Nueva Tarea</h3>
         <button id="btn-close-task-modal" class="w-8 h-8 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-200/60 flex items-center justify-center transition">
           <i class="fa-solid fa-xmark"></i>
@@ -479,9 +544,9 @@
           </select>
         </div>
 
-        <div class="flex items-center justify-end gap-2 pt-2">
+        <div class="flex items-center justify-end gap-2 pt-1">
           <button type="button" id="btn-cancel-task" class="px-4 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100 rounded-xl transition">Cancelar</button>
-          <button type="submit" class="px-5 py-2 text-sm font-semibold text-white bg-stone-900 hover:bg-stone-800 rounded-xl shadow-sm transition">Guardar Tarea</button>
+          <button type="submit" class="px-5 py-2 text-sm font-semibold text-white bg-stone-900 hover:bg-stone-800 rounded-xl shadow-xs transition">Guardar Tarea</button>
         </div>
       </form>
     </div>
@@ -490,7 +555,7 @@
   <!-- ========================================== -->
   <!-- MODAL: CONFIRMACIÓN PERSONALIZADA          -->
   <!-- ========================================== -->
-  <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/40 backdrop-blur-xs">
+  <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/45 backdrop-blur-xs">
     <div class="bg-white rounded-2xl max-w-sm w-full shadow-xl border border-stone-200 p-5 animate-fade-in">
       <div class="flex items-start gap-3">
         <div class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">
@@ -503,19 +568,19 @@
       </div>
       <div class="flex items-center justify-end gap-2 mt-5">
         <button id="btn-confirm-cancel" class="px-4 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100 rounded-xl transition">Cancelar</button>
-        <button id="btn-confirm-ok" class="px-4 py-2 text-sm font-semibold text-white bg-red-600 hover:bg-red-700 rounded-xl shadow-sm transition">Eliminar</button>
+        <button id="btn-confirm-ok" class="px-4 py-2 text-sm font-semibold text-white bg-red-600 hover:bg-red-700 rounded-xl shadow-xs transition">Eliminar</button>
       </div>
     </div>
   </div>
 
-  <!-- Contenedor de Notificaciones Toast -->
-  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <!-- Contenedor de Toasts -->
+  <div id="toast-container" class="fixed bottom-20 sm:bottom-5 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-5 z-50 flex flex-col gap-2 pointer-events-none w-[90vw] sm:w-auto max-w-sm"></div>
 
   <!-- ========================================== -->
-  <!-- LÓGICA DE LA APLICACIÓN + FIREBASE v11     -->
+  <!-- LÓGICA DE LA APLICACIÓN + FIREBASE v11.6.1 -->
   <!-- ========================================== -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import {
       getFirestore,
       collection,
@@ -525,9 +590,9 @@
       onSnapshot,
       getDocs,
       writeBatch
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // --- Configuración de Firebase del Proyecto ---
+    // --- Configuración directa de Firebase ---
     const firebaseConfig = {
       apiKey: "AIzaSyBRm3lO50WfRcpuN2aghFCL6bHijA7OOOk",
       authDomain: "deberes-del-hogar-f3cc4.firebaseapp.com",
@@ -538,66 +603,81 @@
       measurementId: "G-X87ZTC80W2"
     };
 
-    // --- Configuración de Frecuencias ---
+    // --- Definición y Normalización de Frecuencias ---
     const FREQUENCIES = {
       diario: {
+        key: 'diario',
         label: 'Diario',
         short: 'Diario',
         days: 1,
         order: 1,
-        bg: '#DCFCE7',
-        border: '#86EFAC',
+        bg: '#dcfce7',
+        border: '#86efac',
         text: '#166534',
-        rowBg: 'bg-[#DCFCE7]/55',
-        badgeClass: 'bg-[#DCFCE7] text-[#166534] border-[#86EFAC]'
+        badgeClass: 'bg-[#dcfce7] text-[#166534] border-[#86efac]'
       },
       dos_veces_semana: {
+        key: 'dos_veces_semana',
         label: 'Dos veces/semana',
         short: '2x/sem',
-        days: 4,
+        days: 3.5,
         order: 2,
-        bg: '#FFEDD5',
-        border: '#FDBA74',
-        text: '#9A3412',
-        rowBg: 'bg-[#FFEDD5]/60',
-        badgeClass: 'bg-[#FFEDD5] text-[#9A3412] border-[#FDBA74]'
+        bg: '#ffedd5',
+        border: '#fdba74',
+        text: '#9a3412',
+        badgeClass: 'bg-[#ffedd5] text-[#9a3412] border-[#fdba74]'
       },
       semanal: {
+        key: 'semanal',
         label: 'Semanal',
         short: 'Semanal',
         days: 7,
         order: 3,
-        bg: '#FEE2E2',
-        border: '#FCA5A5',
-        text: '#991B1B',
-        rowBg: 'bg-[#FEE2E2]/60',
-        badgeClass: 'bg-[#FEE2E2] text-[#991B1B] border-[#FCA5A5]'
+        bg: '#fee2e2',
+        border: '#fca5a5',
+        text: '#991b1b',
+        badgeClass: 'bg-[#fee2e2] text-[#991b1b] border-[#fca5a5]'
       },
       dos_veces_mes: {
+        key: 'dos_veces_mes',
         label: 'Dos veces/mes',
         short: '2x/mes',
         days: 15,
         order: 4,
-        bg: '#EDE9FE',
-        border: '#C4B5FD',
-        text: '#5B21B6',
-        rowBg: 'bg-[#EDE9FE]/65',
-        badgeClass: 'bg-[#EDE9FE] text-[#5B21B6] border-[#C4B5FD]'
+        bg: '#ede9fe',
+        border: '#c4b5fd',
+        text: '#5b21b6',
+        badgeClass: 'bg-[#ede9fe] text-[#5b21b6] border-[#c4b5fd]'
       },
       mensual: {
+        key: 'mensual',
         label: 'Una vez al mes',
         short: 'Mensual',
         days: 30,
         order: 5,
-        bg: '#DBEAFE',
-        border: '#93C5FD',
-        text: '#1E40AF',
-        rowBg: 'bg-[#DBEAFE]/60',
-        badgeClass: 'bg-[#DBEAFE] text-[#1E40AF] border-[#93C5FD]'
+        bg: '#dbeafe',
+        border: '#93c5fd',
+        text: '#1e40af',
+        badgeClass: 'bg-[#dbeafe] text-[#1e40af] border-[#93c5fd]'
       }
     };
 
-    // --- 20 Tareas Precargadas Exactas ---
+    function normalizeFrequency(raw) {
+      if (!raw) return 'diario';
+      const val = String(raw).toLowerCase().trim();
+      if (val === 'diario' || val === 'daily') return 'diario';
+      if (val.includes('semana') && (val.includes('2') || val.includes('dos'))) return 'dos_veces_semana';
+      if (val === 'semanal' || val === 'weekly') return 'semanal';
+      if (val.includes('mes') && (val.includes('2') || val.includes('dos'))) return 'dos_veces_mes';
+      if (val.includes('mensual') || val.includes('una_vez_mes') || val.includes('monthly')) return 'mensual';
+      return FREQUENCIES[val] ? val : 'diario';
+    }
+
+    function getFreqInfo(raw) {
+      return FREQUENCIES[normalizeFrequency(raw)] || FREQUENCIES.diario;
+    }
+
+    // --- 20 Tareas Iniciales (solo si Firestore está vacío) ---
     const DEFAULT_TASKS = [
       { id: "task_01", name: "lavar y ordenar platos", frequency: "diario", order: 1 },
       { id: "task_02", name: "barrer", frequency: "diario", order: 2 },
@@ -623,12 +703,15 @@
 
     // --- Estado Global ---
     const now = new Date();
+    const isMobileStart = window.innerWidth < 768;
     const state = {
       year: now.getFullYear(),
-      month: now.getMonth(), // 0-11
-      activeTab: 'matrix',
+      month: now.getMonth(),
+      activeTab: isMobileStart ? 'radar' : 'matrix',
       tasks: [],
       logs: [],
+      okSectionOpen: false,
+      matrixScrolledOnce: false,
       filters: {
         matrixFreq: 'all',
         matrixSearch: '',
@@ -637,16 +720,16 @@
         histSearch: ''
       },
       db: null,
-      storageMode: 'firestore', // 'firestore' | 'local'
+      storageMode: 'firestore',
       unsubTasks: null,
       unsubLogs: null
     };
 
-    const LOCAL_TASKS_KEY = 'deberes_hogar_tasks_v2';
-    const LOCAL_LOGS_KEY = 'deberes_hogar_logs_v2';
+    const LOCAL_TASKS_KEY = 'deberes_hogar_tasks_v3';
+    const LOCAL_LOGS_KEY = 'deberes_hogar_logs_v3';
 
     // ==========================================
-    // FUNCIONES AUXILIARES (FECHAS, TEXTO, UI)
+    // FUNCIONES AUXILIARES (FECHAS LOCALES Y UI)
     // ==========================================
     function getDaysInMonth(year, month) {
       return new Date(year, month + 1, 0).getDate();
@@ -654,14 +737,20 @@
 
     function getTodayStr() {
       const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function getMonthLabel(year, month) {
+    function getCurrentTimeStr() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function getMonthLabel(year, month, compact = false) {
       const d = new Date(year, month, 1);
+      if (compact) {
+        const m = d.toLocaleDateString('es-ES', { month: 'short' }).replace('.', '');
+        return `${m} ${year}`;
+      }
       return d.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
     }
 
@@ -682,6 +771,10 @@
       return Math.floor((tB - tA) / (1000 * 60 * 60 * 24));
     }
 
+    function getLogComment(log) {
+      return (log.comment || log.note || log.notes || '').trim();
+    }
+
     function escapeHtml(str) {
       if (str === null || str === undefined) return '';
       return String(str)
@@ -692,7 +785,22 @@
         .replace(/'/g, '&#039;');
     }
 
-    function showToast(message, type = 'success') {
+    function setSyncStatus(status) {
+      const dot = document.getElementById('sync-indicator');
+      const text = document.getElementById('sync-text');
+      if (status === 'synced') {
+        dot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-500 shrink-0';
+        text.textContent = 'Sincronizado';
+      } else if (status === 'saving') {
+        dot.className = 'inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
+        text.textContent = 'Guardando...';
+      } else {
+        dot.className = 'inline-block w-2 h-2 rounded-full bg-stone-400 shrink-0';
+        text.textContent = 'Modo local';
+      }
+    }
+
+    function showToast(message, { type = 'success', undoAction = null } = {}) {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
       const colors = {
@@ -705,15 +813,32 @@
         error: 'fa-circle-exclamation text-white',
         info: 'fa-circle-info text-white'
       };
-      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-2.5 rounded-xl shadow-lg text-xs font-medium ${colors[type] || colors.success} animate-fade-in`;
-      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.success}"></i><span>${escapeHtml(message)}</span>`;
+      toast.className = `pointer-events-auto flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl shadow-lg text-xs font-medium ${colors[type] || colors.success} animate-fade-in`;
+
+      const left = document.createElement('div');
+      left.className = 'flex items-center gap-2';
+      left.innerHTML = `<i class="fa-solid ${icons[type] || icons.success}"></i><span>${escapeHtml(message)}</span>`;
+      toast.appendChild(left);
+
+      if (typeof undoAction === 'function') {
+        const btn = document.createElement('button');
+        btn.className = 'px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white font-semibold text-[11px] transition shrink-0';
+        btn.textContent = 'Deshacer';
+        btn.addEventListener('click', () => {
+          undoAction();
+          toast.remove();
+        });
+        toast.appendChild(btn);
+      }
+
       container.appendChild(toast);
 
       setTimeout(() => {
+        if (!toast.isConnected) return;
         toast.style.opacity = '0';
         toast.style.transition = 'opacity 0.25s ease';
         setTimeout(() => toast.remove(), 260);
-      }, 2800);
+      }, undoAction ? 4200 : 2600);
     }
 
     // Modal de Confirmación Personalizada
@@ -742,23 +867,11 @@
 
     function sortTasks(list) {
       return [...list].sort((a, b) => {
-        const fA = FREQUENCIES[a.frequency]?.order || 99;
-        const fB = FREQUENCIES[b.frequency]?.order || 99;
+        const fA = getFreqInfo(a.frequency).order;
+        const fB = getFreqInfo(b.frequency).order;
         if (fA !== fB) return fA - fB;
-        return (a.order || 999) - (b.order || 999) || (a.name || '').localeCompare(b.name || '');
+        return (Number(a.order) || 999) - (Number(b.order) || 999) || (a.name || '').localeCompare(b.name || '');
       });
-    }
-
-    function setSyncStatus(mode) {
-      const syncDot = document.getElementById('sync-indicator');
-      const syncText = document.getElementById('sync-text');
-      if (mode === 'firestore') {
-        syncDot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-500';
-        syncText.textContent = 'Sincronizado';
-      } else {
-        syncDot.className = 'inline-block w-2 h-2 rounded-full bg-amber-400';
-        syncText.textContent = 'Modo local';
-      }
     }
 
     // ==========================================
@@ -769,7 +882,7 @@
         localStorage.setItem(LOCAL_TASKS_KEY, JSON.stringify(state.tasks));
         localStorage.setItem(LOCAL_LOGS_KEY, JSON.stringify(state.logs));
       } catch (e) {
-        // Silencioso para evitar SecurityError en entornos restringidos
+        // Silencioso en entornos restringidos
       }
     }
 
@@ -804,7 +917,7 @@
       renderAll();
 
       if (showNotice) {
-        showToast('Sin conexión a la nube: usando Modo local', 'info');
+        showToast('Sin conexión a la nube: usando Modo local', { type: 'info' });
       }
     }
 
@@ -817,15 +930,14 @@
         const db = getFirestore(app);
         state.db = db;
 
-        // Verificar si la colección raíz "tasks" está vacía y hacer seed con writeBatch
+        // Verificar si "tasks" está vacía antes de hacer seed
         const tasksCol = collection(db, 'tasks');
         const initialSnap = await getDocs(tasksCol);
 
         if (initialSnap.empty) {
           const batch = writeBatch(db);
           DEFAULT_TASKS.forEach((task) => {
-            const taskRef = doc(db, 'tasks', task.id);
-            batch.set(taskRef, {
+            batch.set(doc(db, 'tasks', task.id), {
               name: task.name,
               frequency: task.frequency,
               order: task.order
@@ -835,10 +947,10 @@
         }
 
         state.storageMode = 'firestore';
-        setSyncStatus('firestore');
+        setSyncStatus('synced');
         startRealtimeListeners();
       } catch (err) {
-        console.warn('Firestore no disponible, cambiando a modo local:', err);
+        console.warn('Firestore no disponible, usando modo local:', err);
         activateLocalMode(false);
       }
     }
@@ -846,13 +958,18 @@
     function startRealtimeListeners() {
       if (!state.db || state.storageMode !== 'firestore') return;
 
-      // Suscripción en tiempo real a "tasks"
       state.unsubTasks = onSnapshot(
         collection(state.db, 'tasks'),
         (snapshot) => {
           const list = [];
           snapshot.forEach((docSnap) => {
-            list.push({ id: docSnap.id, ...docSnap.data() });
+            const d = docSnap.data();
+            list.push({
+              id: docSnap.id,
+              name: d.name || '',
+              frequency: normalizeFrequency(d.frequency),
+              order: Number(d.order) || 999
+            });
           });
           state.tasks = sortTasks(list);
           persistLocal();
@@ -864,7 +981,6 @@
         }
       );
 
-      // Suscripción en tiempo real a "logs"
       state.unsubLogs = onSnapshot(
         collection(state.db, 'logs'),
         (snapshot) => {
@@ -886,51 +1002,62 @@
     // ==========================================
     // OPERACIONES CRUD (FIRESTORE + LOCAL)
     // ==========================================
-    async function saveLog(data, existingId = null) {
+    async function saveLog(data, existingId = null, { allowUndo = false } = {}) {
       const logId = existingId || `log_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
       const payload = {
         taskId: data.taskId,
         person: data.person,
         date: data.date,
         time: data.time || '',
-        comment: data.comment || '',
-        updatedAt: new Date().toISOString()
+        comment: (data.comment || '').trim(),
+        createdAt: existingId ? (data.createdAt || new Date().toISOString()) : new Date().toISOString()
       };
 
+      const task = getTaskById(data.taskId);
+      const who = data.person === 'D' ? 'Debbie' : 'Estuardo';
+      const toastMsg = existingId
+        ? 'Registro actualizado'
+        : `${who} completó "${task ? task.name : 'tarea'}"`;
+
+      const undoFn = allowUndo ? () => removeLog(logId, { silent: true }) : null;
+
       if (state.storageMode === 'firestore' && state.db) {
+        setSyncStatus('saving');
         try {
           await setDoc(doc(state.db, 'logs', logId), payload, { merge: true });
-          showToast(existingId ? 'Registro actualizado' : 'Tarea registrada con éxito');
-          return;
+          setSyncStatus('synced');
+          showToast(toastMsg, { undoAction: undoFn });
+          return logId;
         } catch (err) {
           console.warn('Error guardando log en Firestore:', err);
           activateLocalMode(true);
         }
       }
 
-      // Modo local
       if (existingId) {
         const idx = state.logs.findIndex(l => l.id === existingId);
         if (idx !== -1) state.logs[idx] = { id: logId, ...payload };
-        showToast('Registro actualizado (local)');
       } else {
         state.logs.push({ id: logId, ...payload });
-        showToast('Tarea registrada (local)');
       }
       persistLocal();
       renderAll();
+      showToast(toastMsg, { undoAction: undoFn });
+      return logId;
     }
 
-    async function removeLog(logId) {
+    async function removeLog(logId, { silent = false } = {}) {
       if (!logId) return;
 
       if (state.storageMode === 'firestore' && state.db) {
+        setSyncStatus('saving');
         try {
           await deleteDoc(doc(state.db, 'logs', logId));
-          showToast('Registro eliminado');
+          setSyncStatus('synced');
+          if (!silent) showToast('Registro eliminado');
           return;
         } catch (err) {
-          console.warn('Error eliminando log en Firestore:', err);
+          console.warn('Error eliminando log:', err);
           activateLocalMode(true);
         }
       }
@@ -938,25 +1065,33 @@
       state.logs = state.logs.filter(l => l.id !== logId);
       persistLocal();
       renderAll();
-      showToast('Registro eliminado (local)');
+      if (!silent) showToast('Registro eliminado');
     }
 
     async function saveTask(name, frequency, existingId = null) {
       const taskId = existingId || `task_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
       const existingTask = existingId ? getTaskById(existingId) : null;
+      const normFreq = normalizeFrequency(frequency);
+      const sameFreqTasks = state.tasks.filter(t => normalizeFrequency(t.frequency) === normFreq);
+      const maxOrder = sameFreqTasks.reduce((max, t) => Math.max(max, Number(t.order) || 0), 0);
+
       const payload = {
         name: name.trim(),
-        frequency,
-        order: existingTask ? (existingTask.order || state.tasks.length + 1) : (state.tasks.length + 1)
+        frequency: normFreq,
+        order: existingTask && normalizeFrequency(existingTask.frequency) === normFreq
+          ? (Number(existingTask.order) || maxOrder + 1)
+          : maxOrder + 1
       };
 
       if (state.storageMode === 'firestore' && state.db) {
+        setSyncStatus('saving');
         try {
           await setDoc(doc(state.db, 'tasks', taskId), payload, { merge: true });
+          setSyncStatus('synced');
           showToast(existingId ? 'Tarea actualizada' : 'Nueva tarea agregada');
           return;
         } catch (err) {
-          console.warn('Error guardando tarea en Firestore:', err);
+          console.warn('Error guardando tarea:', err);
           activateLocalMode(true);
         }
       }
@@ -964,11 +1099,49 @@
       if (existingId) {
         const idx = state.tasks.findIndex(t => t.id === existingId);
         if (idx !== -1) state.tasks[idx] = { id: taskId, ...payload };
-        showToast('Tarea actualizada (local)');
       } else {
         state.tasks.push({ id: taskId, ...payload });
-        showToast('Nueva tarea agregada (local)');
       }
+      state.tasks = sortTasks(state.tasks);
+      persistLocal();
+      renderAll();
+      showToast(existingId ? 'Tarea actualizada' : 'Nueva tarea agregada');
+    }
+
+    async function reorderTask(taskId, direction) {
+      const task = getTaskById(taskId);
+      if (!task) return;
+      const freqKey = normalizeFrequency(task.frequency);
+      const group = state.tasks.filter(t => normalizeFrequency(t.frequency) === freqKey);
+      const idx = group.findIndex(t => t.id === taskId);
+      const targetIdx = idx + direction;
+      if (targetIdx < 0 || targetIdx >= group.length) return;
+
+      // Intercambiar posiciones en el grupo y reasignar order limpio
+      const reordered = [...group];
+      const [moved] = reordered.splice(idx, 1);
+      reordered.splice(targetIdx, 0, moved);
+
+      if (state.storageMode === 'firestore' && state.db) {
+        setSyncStatus('saving');
+        try {
+          const batch = writeBatch(state.db);
+          reordered.forEach((t, i) => {
+            batch.set(doc(state.db, 'tasks', t.id), { order: i + 1 }, { merge: true });
+          });
+          await batch.commit();
+          setSyncStatus('synced');
+          return;
+        } catch (err) {
+          console.warn('Error reordenando tareas:', err);
+          activateLocalMode(true);
+        }
+      }
+
+      reordered.forEach((t, i) => {
+        const item = state.tasks.find(x => x.id === t.id);
+        if (item) item.order = i + 1;
+      });
       state.tasks = sortTasks(state.tasks);
       persistLocal();
       renderAll();
@@ -978,12 +1151,14 @@
       if (!taskId) return;
 
       if (state.storageMode === 'firestore' && state.db) {
+        setSyncStatus('saving');
         try {
           await deleteDoc(doc(state.db, 'tasks', taskId));
+          setSyncStatus('synced');
           showToast('Tarea eliminada');
           return;
         } catch (err) {
-          console.warn('Error eliminando tarea en Firestore:', err);
+          console.warn('Error eliminando tarea:', err);
           activateLocalMode(true);
         }
       }
@@ -991,7 +1166,7 @@
       state.tasks = state.tasks.filter(t => t.id !== taskId);
       persistLocal();
       renderAll();
-      showToast('Tarea eliminada (local)');
+      showToast('Tarea eliminada');
     }
 
     // --- Helpers de Datos ---
@@ -1009,20 +1184,62 @@
     }
 
     // ==========================================
-    // RENDERIZADO DE VISTAS
+    // NAVEGACIÓN ENTRE PESTAÑAS
+    // ==========================================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const isActive = b.dataset.tab === tabName;
+        b.classList.toggle('border-stone-900', isActive);
+        b.classList.toggle('text-stone-900', isActive);
+        b.classList.toggle('font-semibold', isActive);
+        b.classList.toggle('border-transparent', !isActive);
+        b.classList.toggle('text-stone-500', !isActive);
+        b.classList.toggle('font-medium', !isActive);
+      });
+
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
+      const activeView = document.getElementById(`view-${tabName}`);
+      if (activeView) activeView.classList.remove('hidden');
+
+      renderAll();
+
+      if (tabName === 'matrix') {
+        scrollMatrixToToday();
+      }
+    }
+
+    function scrollMatrixToToday() {
+      const today = new Date();
+      if (state.year !== today.getFullYear() || state.month !== today.getMonth()) return;
+      requestAnimationFrame(() => {
+        const container = document.getElementById('matrix-scroll-container');
+        const todayTh = document.getElementById('matrix-today-col');
+        if (!container || !todayTh) return;
+        const stickyWidth = window.innerWidth < 640 ? 116 : 230;
+        const offsetBefore = window.innerWidth < 640 ? 72 : 120; // deja 2-3 días previos visibles
+        const targetScroll = Math.max(0, todayTh.offsetLeft - stickyWidth - offsetBefore);
+        container.scrollTo({ left: targetScroll, behavior: 'smooth' });
+      });
+    }
+
+    // ==========================================
+    // RENDERIZADO GENERAL
     // ==========================================
     function renderAll() {
       renderHeaderStats();
-      if (state.activeTab === 'matrix') renderMatrix();
-      if (state.activeTab === 'radar') renderRadar();
-      if (state.activeTab === 'history') renderHistory();
-      if (state.activeTab === 'stats') renderStatsAndConfig();
       updateOverdueBadge();
+      if (state.activeTab === 'radar') renderRadar();
+      if (state.activeTab === 'matrix') renderMatrix();
+      if (state.activeTab === 'history') renderHistory();
+      if (state.activeTab === 'stats') renderStats();
+      if (state.activeTab === 'tasks') renderTasksManager();
     }
 
     // 1. Encabezado y Marcador
     function renderHeaderStats() {
-      document.getElementById('current-month-label').textContent = getMonthLabel(state.year, state.month);
+      const isCompact = window.innerWidth < 640;
+      document.getElementById('current-month-label').textContent = getMonthLabel(state.year, state.month, isCompact);
 
       const monthLogs = getMonthLogs();
       const countD = monthLogs.filter(l => l.person === 'D').length;
@@ -1031,7 +1248,8 @@
 
       document.getElementById('score-debbie').textContent = countD;
       document.getElementById('score-estuardo').textContent = countE;
-      document.getElementById('score-total').textContent = `${total} total`;
+      const totalEl = document.getElementById('score-total');
+      if (totalEl) totalEl.textContent = `${total} total`;
 
       const pctD = total === 0 ? 50 : Math.round((countD / total) * 100);
       const pctE = total === 0 ? 50 : 100 - pctD;
@@ -1040,33 +1258,226 @@
       document.getElementById('bar-estuardo').style.width = `${pctE}%`;
     }
 
-    // 2. Pestaña 1: Matriz Mensual
+    // 2. Pestaña: Pendientes (Modo Rápido 1 Toque)
+    function computeRadarData() {
+      const todayStr = getTodayStr();
+      const overdue = [];
+      const soon = [];
+      const ok = [];
+
+      state.tasks.forEach(task => {
+        const freq = getFreqInfo(task.frequency);
+        const taskLogs = state.logs
+          .filter(l => l.taskId === task.id && l.date)
+          .sort((a, b) => b.date.localeCompare(a.date) || (b.time || '').localeCompare(a.time || ''));
+
+        const lastLog = taskLogs[0] || null;
+        let daysSince = null;
+        let doneToday = false;
+        let status = 'overdue';
+
+        if (lastLog) {
+          daysSince = daysBetween(lastLog.date, todayStr);
+          doneToday = daysSince <= 0;
+          if (daysSince >= freq.days) {
+            status = 'overdue';
+          } else if (daysSince >= Math.max(1, Math.floor(freq.days * 0.7))) {
+            status = 'soon';
+          } else {
+            status = 'ok';
+          }
+        } else {
+          status = 'overdue';
+        }
+
+        const item = { task, freq, lastLog, daysSince, doneToday, status };
+        if (status === 'overdue') overdue.push(item);
+        else if (status === 'soon') soon.push(item);
+        else ok.push(item);
+      });
+
+      return { overdue, soon, ok };
+    }
+
+    function updateOverdueBadge() {
+      const { overdue } = computeRadarData();
+      const badgeDesktop = document.getElementById('badge-overdue');
+      const badgeMobile = document.getElementById('badge-overdue-mobile');
+      if (overdue.length > 0) {
+        badgeDesktop.textContent = overdue.length;
+        badgeDesktop.classList.remove('hidden');
+        badgeMobile.textContent = overdue.length;
+        badgeMobile.classList.remove('hidden');
+      } else {
+        badgeDesktop.classList.add('hidden');
+        badgeMobile.classList.add('hidden');
+      }
+    }
+
+    function renderRadar() {
+      const { overdue, soon, ok } = computeRadarData();
+      document.getElementById('radar-count-overdue').textContent = overdue.length;
+      document.getElementById('radar-count-soon').textContent = soon.length;
+      document.getElementById('radar-count-ok').textContent = ok.length;
+
+      const container = document.getElementById('radar-container');
+      let html = '';
+
+      if (overdue.length > 0) {
+        html += `
+          <div>
+            <h3 class="text-xs sm:text-sm font-bold text-red-700 flex items-center gap-2 mb-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+              <span>Atrasadas / Toca hoy (${overdue.length})</span>
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              ${overdue.map(item => renderRadarCard(item)).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (soon.length > 0) {
+        html += `
+          <div>
+            <h3 class="text-xs sm:text-sm font-bold text-amber-700 flex items-center gap-2 mb-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span>Próximas (${soon.length})</span>
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              ${soon.map(item => renderRadarCard(item)).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (ok.length > 0) {
+        html += `
+          <div class="pt-1">
+            <button id="btn-toggle-ok" class="w-full flex items-center justify-between bg-white px-4 py-2.5 rounded-xl border border-emerald-200/80 text-xs sm:text-sm font-bold text-emerald-700 hover:bg-emerald-50/40 transition">
+              <span class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                <span>Al día / Hechas hoy (${ok.length})</span>
+              </span>
+              <i class="fa-solid ${state.okSectionOpen ? 'fa-chevron-up' : 'fa-chevron-down'} text-xs text-emerald-600"></i>
+            </button>
+            <div id="radar-ok-grid" class="${state.okSectionOpen ? '' : 'hidden'} mt-2.5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              ${ok.map(item => renderRadarCard(item)).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (!html) {
+        html = `<div class="bg-white rounded-2xl p-8 text-center text-stone-400 border border-stone-200 text-sm">No hay tareas configuradas todavía.</div>`;
+      }
+
+      container.innerHTML = html;
+
+      const toggleBtn = document.getElementById('btn-toggle-ok');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          state.okSectionOpen = !state.okSectionOpen;
+          renderRadar();
+        });
+      }
+
+      container.querySelectorAll('.radar-quick-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          saveLog({
+            taskId: btn.dataset.taskId,
+            person: btn.dataset.person,
+            date: getTodayStr(),
+            time: getCurrentTimeStr(),
+            comment: ''
+          }, null, { allowUndo: true });
+        });
+      });
+
+      container.querySelectorAll('.radar-note-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openLogModal({ taskId: btn.dataset.taskId, date: getTodayStr() });
+        });
+      });
+    }
+
+    function renderRadarCard({ task, freq, lastLog, daysSince, doneToday }) {
+      let lastText = 'Nunca registrada';
+      if (lastLog) {
+        const who = lastLog.person === 'D' ? 'Debbie' : 'Estuardo';
+        const ago = daysSince <= 0 ? 'Hoy' : daysSince === 1 ? 'Ayer' : `Hace ${daysSince} días`;
+        lastText = `${ago} · <strong>${who}</strong>`;
+      }
+
+      return `
+        <div class="bg-white rounded-xl sm:rounded-2xl border border-stone-200/90 shadow-xs overflow-hidden flex items-stretch">
+          <!-- Barra lateral de color por frecuencia -->
+          <div class="w-1.5 shrink-0" style="background-color: ${freq.border};"></div>
+
+          <div class="flex-1 p-3 flex items-center justify-between gap-2.5 min-w-0">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                ${doneToday ? '<i class="fa-solid fa-circle-check text-emerald-500 text-xs shrink-0"></i>' : ''}
+                <h4 class="font-semibold text-stone-800 text-sm leading-snug truncate" title="${escapeHtml(task.name)}">${escapeHtml(task.name)}</h4>
+              </div>
+              <p class="text-[11px] text-stone-500 mt-0.5 flex items-center gap-1.5">
+                <span>${lastText}</span>
+                <span class="text-stone-300">•</span>
+                <span style="color:${freq.text}" class="font-medium">${freq.short}</span>
+              </p>
+            </div>
+
+            <!-- Botones de 1 toque D / E + Nota -->
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button class="radar-quick-btn w-9 h-9 rounded-xl bg-debbie/10 hover:bg-debbie text-debbie hover:text-white font-bold text-xs transition active:scale-90 flex items-center justify-center" data-task-id="${task.id}" data-person="D" title="Marcar por Debbie hoy">
+                D
+              </button>
+              <button class="radar-quick-btn w-9 h-9 rounded-xl bg-estuardo/10 hover:bg-estuardo text-estuardo hover:text-white font-bold text-xs transition active:scale-90 flex items-center justify-center" data-task-id="${task.id}" data-person="E" title="Marcar por Estuardo hoy">
+                E
+              </button>
+              <button class="radar-note-btn w-8 h-9 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-500 hover:text-stone-800 text-xs transition active:scale-90 flex items-center justify-center" data-task-id="${task.id}" title="Agregar fecha o comentario">
+                <i class="fa-regular fa-pen-to-square"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 3. Pestaña: Matriz Mensual (Optimizada para ver 6-7 días en móvil)
     function renderMatrix() {
       const daysCount = getDaysInMonth(state.year, state.month);
       const todayStr = getTodayStr();
       const monthPrefix = getMonthPrefix();
       const monthLogs = getMonthLogs();
 
-      // Mapa rápido: `${taskId}_${YYYY-MM-DD}` -> log
       const logMap = {};
       monthLogs.forEach(log => {
         const key = `${log.taskId}_${log.date}`;
         logMap[key] = log;
       });
 
-      // Encabezado de días
       const headerRow = document.getElementById('matrix-header-row');
-      let headerHtml = `<th class="sticky-col bg-stone-50 px-4 py-3 text-left min-w-[215px] sm:min-w-[250px] border-r border-stone-200">Tarea</th>`;
+      let headerHtml = `
+        <th class="sticky-col bg-stone-50 px-2.5 sm:px-3.5 py-2.5 text-left w-[116px] min-w-[116px] max-w-[116px] sm:w-[235px] sm:min-w-[235px] sm:max-w-[260px] border-r border-stone-200">
+          <div class="flex items-center justify-between gap-1">
+            <span>Tarea</span>
+            <button id="btn-matrix-edit-tasks" class="w-6 h-6 rounded-md text-stone-400 hover:text-stone-800 hover:bg-stone-200/70 inline-flex items-center justify-center transition" title="Editar tareas">
+              <i class="fa-solid fa-pen text-[10px]"></i>
+            </button>
+          </div>
+        </th>
+      `;
 
       for (let d = 1; d <= daysCount; d++) {
         const dateObj = new Date(state.year, state.month, d);
-        const dayOfWeek = dateObj.getDay(); // 0=Dom, 6=Sab
+        const dayOfWeek = dateObj.getDay();
         const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
         const dateStr = `${monthPrefix}-${String(d).padStart(2, '0')}`;
         const isToday = dateStr === todayStr;
 
         const dayLetter = ['D', 'L', 'M', 'X', 'J', 'V', 'S'][dayOfWeek];
-        let thClass = 'px-1 py-2 text-center min-w-[36px] border-r border-stone-100 select-none ';
+        let thClass = 'px-0.5 py-2 text-center min-w-[33px] sm:min-w-[38px] border-r border-stone-100 select-none ';
         if (isToday) {
           thClass += 'bg-stone-900 text-white';
         } else if (isWeekend) {
@@ -1076,17 +1487,21 @@
         }
 
         headerHtml += `
-          <th class="${thClass}">
-            <div class="text-[10px] opacity-70 font-normal leading-none mb-0.5">${dayLetter}</div>
-            <div class="text-xs font-bold leading-none">${d}</div>
+          <th ${isToday ? 'id="matrix-today-col"' : ''} class="${thClass}">
+            <div class="text-[9px] sm:text-[10px] opacity-75 font-normal leading-none mb-0.5">${dayLetter}</div>
+            <div class="text-[11px] sm:text-xs font-bold leading-none">${d}</div>
           </th>
         `;
       }
       headerRow.innerHTML = headerHtml;
 
-      // Filtrar tareas
+      const editTasksBtn = document.getElementById('btn-matrix-edit-tasks');
+      if (editTasksBtn) {
+        editTasksBtn.addEventListener('click', () => switchTab('tasks'));
+      }
+
       const filteredTasks = state.tasks.filter(t => {
-        if (state.filters.matrixFreq !== 'all' && t.frequency !== state.filters.matrixFreq) return false;
+        if (state.filters.matrixFreq !== 'all' && normalizeFrequency(t.frequency) !== state.filters.matrixFreq) return false;
         if (state.filters.matrixSearch && !t.name.toLowerCase().includes(state.filters.matrixSearch.toLowerCase())) return false;
         return true;
       });
@@ -1099,13 +1514,13 @@
 
       let bodyHtml = '';
       filteredTasks.forEach(task => {
-        const freq = FREQUENCIES[task.frequency] || FREQUENCIES.diario;
+        const freq = getFreqInfo(task.frequency);
         bodyHtml += `<tr class="group hover:bg-stone-50/60 transition-colors">`;
         bodyHtml += `
-          <td class="sticky-col ${freq.rowBg} px-3.5 py-2.5 border-r border-stone-200" style="background-color: ${freq.bg};">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-medium text-stone-800 text-xs sm:text-sm truncate" title="${escapeHtml(task.name)}">${escapeHtml(task.name)}</span>
-              <span class="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/80 text-stone-700 border border-black/5">${freq.short}</span>
+          <td class="sticky-col px-2 sm:px-3.5 py-1.5 sm:py-2 border-r border-stone-200 w-[116px] min-w-[116px] max-w-[116px] sm:w-[235px] sm:min-w-[235px] sm:max-w-[260px]" style="background-color: ${freq.bg};">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="font-medium text-stone-800 text-[11.5px] sm:text-sm leading-tight line-clamp-2" title="${escapeHtml(task.name)}">${escapeHtml(task.name)}</span>
+              <span class="hidden sm:inline-block shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/80 text-stone-700 border border-black/5">${freq.short}</span>
             </div>
           </td>
         `;
@@ -1117,29 +1532,30 @@
           const isToday = dateStr === todayStr;
           const log = logMap[`${task.id}_${dateStr}`];
 
-          const cellBg = isToday ? 'bg-amber-50/50' : isWeekend ? 'bg-stone-100/65' : '';
+          const cellBg = isToday ? 'bg-amber-50/55' : isWeekend ? 'bg-stone-100/65' : '';
           let content = '';
           let tooltip = `${task.name} — ${formatDisplayDate(dateStr)}`;
 
           if (log) {
             const isD = log.person === 'D';
             const pillClass = isD ? 'bg-debbie text-white shadow-xs' : 'bg-estuardo text-white shadow-xs';
-            const commentDot = log.comment && log.comment.trim()
+            const note = getLogComment(log);
+            const commentDot = note
               ? `<span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-white"></span>`
               : '';
             content = `
-              <div class="relative w-7 h-7 mx-auto rounded-lg ${pillClass} flex items-center justify-center text-xs font-bold transition transform group-hover/cell:scale-105">
+              <div class="relative w-6 h-6 sm:w-7 sm:h-7 mx-auto rounded-md sm:rounded-lg ${pillClass} flex items-center justify-center text-[11px] sm:text-xs font-bold transition transform group-hover/cell:scale-105">
                 ${log.person}
                 ${commentDot}
               </div>
             `;
-            tooltip = `${isD ? 'Debbie' : 'Estuardo'} • ${formatDisplayDate(dateStr)}${log.time ? ' ' + log.time : ''}${log.comment ? '\nNota: ' + log.comment : ''}`;
+            tooltip = `${isD ? 'Debbie' : 'Estuardo'} • ${formatDisplayDate(dateStr)}${log.time ? ' ' + log.time : ''}${note ? '\nNota: ' + note : ''}`;
           } else {
-            content = `<div class="w-7 h-7 mx-auto rounded-lg border border-transparent hover:border-stone-300 hover:bg-stone-100/80 transition"></div>`;
+            content = `<div class="w-6 h-6 sm:w-7 sm:h-7 mx-auto rounded-md sm:rounded-lg border border-transparent hover:border-stone-300 hover:bg-stone-100/80 transition"></div>`;
           }
 
           bodyHtml += `
-            <td class="p-1 text-center border-r border-stone-100 cursor-pointer group/cell ${cellBg}"
+            <td class="p-0.5 sm:p-1 text-center border-r border-stone-100 cursor-pointer group/cell ${cellBg}"
                 data-task-id="${task.id}"
                 data-date="${dateStr}"
                 data-log-id="${log ? log.id : ''}"
@@ -1153,7 +1569,6 @@
 
       tbody.innerHTML = bodyHtml;
 
-      // Eventos de clic en celdas
       tbody.querySelectorAll('td[data-task-id]').forEach(td => {
         td.addEventListener('click', () => {
           const taskId = td.dataset.taskId;
@@ -1163,148 +1578,14 @@
           openLogModal({ taskId, date, existingLog });
         });
       });
-    }
 
-    // 3. Pestaña 2: Pendientes (Radar Inteligente)
-    function computeRadarData() {
-      const todayStr = getTodayStr();
-      const overdue = [];
-      const soon = [];
-      const ok = [];
-
-      state.tasks.forEach(task => {
-        const freq = FREQUENCIES[task.frequency] || FREQUENCIES.diario;
-        const taskLogs = state.logs
-          .filter(l => l.taskId === task.id && l.date)
-          .sort((a, b) => b.date.localeCompare(a.date));
-
-        const lastLog = taskLogs[0] || null;
-        let daysSince = null;
-        let status = 'overdue';
-
-        if (lastLog) {
-          daysSince = daysBetween(lastLog.date, todayStr);
-          if (daysSince >= freq.days) {
-            status = 'overdue';
-          } else if (daysSince >= Math.max(1, Math.floor(freq.days * 0.7))) {
-            status = 'soon';
-          } else {
-            status = 'ok';
-          }
-        } else {
-          status = 'overdue';
-        }
-
-        const item = { task, freq, lastLog, daysSince, status };
-        if (status === 'overdue') overdue.push(item);
-        else if (status === 'soon') soon.push(item);
-        else ok.push(item);
-      });
-
-      return { overdue, soon, ok };
-    }
-
-    function updateOverdueBadge() {
-      const { overdue } = computeRadarData();
-      const badge = document.getElementById('badge-overdue');
-      if (overdue.length > 0) {
-        badge.textContent = overdue.length;
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
+      if (!state.matrixScrolledOnce) {
+        state.matrixScrolledOnce = true;
+        scrollMatrixToToday();
       }
     }
 
-    function renderRadar() {
-      const { overdue, soon, ok } = computeRadarData();
-      document.getElementById('radar-count-overdue').textContent = overdue.length;
-      document.getElementById('radar-count-soon').textContent = soon.length;
-      document.getElementById('radar-count-ok').textContent = ok.length;
-
-      const container = document.getElementById('radar-container');
-      const sections = [
-        { title: 'Atrasadas / Toca hoy', items: overdue, accent: 'text-red-700', dot: 'bg-red-500' },
-        { title: 'Próximas a vencer', items: soon, accent: 'text-amber-700', dot: 'bg-amber-400' },
-        { title: 'Al día', items: ok, accent: 'text-emerald-700', dot: 'bg-emerald-500' }
-      ];
-
-      let html = '';
-      sections.forEach(sec => {
-        if (sec.items.length === 0) return;
-        html += `
-          <div>
-            <h3 class="text-sm font-bold ${sec.accent} flex items-center gap-2 mb-3">
-              <span class="w-2.5 h-2.5 rounded-full ${sec.dot}"></span>
-              <span>${sec.title} (${sec.items.length})</span>
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-              ${sec.items.map(item => renderRadarCard(item)).join('')}
-            </div>
-          </div>
-        `;
-      });
-
-      if (!html) {
-        html = `<div class="bg-white rounded-2xl p-8 text-center text-stone-400 border border-stone-200">No hay tareas configuradas todavía.</div>`;
-      }
-
-      container.innerHTML = html;
-
-      // Eventos de botones rápidos
-      container.querySelectorAll('.radar-quick-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const taskId = btn.dataset.taskId;
-          const person = btn.dataset.person;
-          saveLog({
-            taskId,
-            person,
-            date: getTodayStr(),
-            time: new Date().toTimeString().slice(0, 5),
-            comment: ''
-          });
-        });
-      });
-
-      container.querySelectorAll('.radar-note-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          openLogModal({ taskId: btn.dataset.taskId, date: getTodayStr() });
-        });
-      });
-    }
-
-    function renderRadarCard({ task, freq, lastLog, daysSince }) {
-      let lastText = 'Sin registros aún';
-      if (lastLog) {
-        const who = lastLog.person === 'D' ? 'Debbie' : 'Estuardo';
-        const ago = daysSince <= 0 ? 'Hoy' : daysSince === 1 ? 'Ayer' : `Hace ${daysSince} días`;
-        lastText = `${ago} (${formatDisplayDate(lastLog.date)}) por <strong>${who}</strong>`;
-      }
-
-      return `
-        <div class="bg-white rounded-2xl p-4 border border-stone-200/90 shadow-xs hover:shadow-md transition flex flex-col justify-between gap-3">
-          <div>
-            <div class="flex items-start justify-between gap-2">
-              <h4 class="font-semibold text-stone-800 text-sm leading-snug">${escapeHtml(task.name)}</h4>
-              <span class="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full border ${freq.badgeClass}">${freq.short}</span>
-            </div>
-            <p class="text-xs text-stone-500 mt-1.5">${lastText}</p>
-          </div>
-          <div class="flex items-center gap-2 pt-2 border-t border-stone-100">
-            <button class="radar-quick-btn flex-1 py-1.5 px-2.5 rounded-lg bg-debbie/10 hover:bg-debbie text-debbie hover:text-white text-xs font-semibold transition flex items-center justify-center gap-1.5" data-task-id="${task.id}" data-person="D">
-              <i class="fa-solid fa-check text-[10px]"></i> Debbie
-            </button>
-            <button class="radar-quick-btn flex-1 py-1.5 px-2.5 rounded-lg bg-estuardo/10 hover:bg-estuardo text-estuardo hover:text-white text-xs font-semibold transition flex items-center justify-center gap-1.5" data-task-id="${task.id}" data-person="E">
-              <i class="fa-solid fa-check text-[10px]"></i> Estuardo
-            </button>
-            <button class="radar-note-btn p-1.5 px-2.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-600 text-xs transition" data-task-id="${task.id}" title="Registrar con fecha o comentario">
-              <i class="fa-regular fa-comment-dots"></i>
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
-    // 4. Pestaña 3: Historial y Comentarios
+    // 4. Pestaña: Historial y Comentarios
     function renderHistory() {
       const listEl = document.getElementById('history-list');
       let logs = [...state.logs].sort((a, b) => {
@@ -1313,19 +1594,18 @@
         return (b.time || '').localeCompare(a.time || '');
       });
 
-      // Aplicar filtros
       if (state.filters.histPerson !== 'all') {
         logs = logs.filter(l => l.person === state.filters.histPerson);
       }
       if (state.filters.histOnlyComments) {
-        logs = logs.filter(l => l.comment && l.comment.trim().length > 0);
+        logs = logs.filter(l => getLogComment(l).length > 0);
       }
       if (state.filters.histSearch) {
         const q = state.filters.histSearch.toLowerCase();
         logs = logs.filter(l => {
           const task = getTaskById(l.taskId);
           const taskName = task ? task.name.toLowerCase() : '';
-          const comment = (l.comment || '').toLowerCase();
+          const comment = getLogComment(l).toLowerCase();
           return taskName.includes(q) || comment.includes(q) || (l.date || '').includes(q);
         });
       }
@@ -1343,38 +1623,39 @@
       listEl.innerHTML = logs.map(log => {
         const task = getTaskById(log.taskId);
         const taskName = task ? task.name : 'Tarea eliminada';
-        const freq = task ? (FREQUENCIES[task.frequency] || FREQUENCIES.diario) : null;
+        const freq = task ? getFreqInfo(task.frequency) : null;
         const isD = log.person === 'D';
+        const comment = getLogComment(log);
 
         return `
-          <div class="bg-white rounded-2xl p-4 border border-stone-200/80 shadow-xs hover:shadow-sm transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-stone-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div class="flex items-start gap-3">
-              <div class="w-9 h-9 rounded-xl ${isD ? 'bg-debbie' : 'bg-estuardo'} text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">
+              <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl ${isD ? 'bg-debbie' : 'bg-estuardo'} text-white font-bold text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5">
                 ${log.person}
               </div>
-              <div>
-                <div class="flex flex-wrap items-center gap-2">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
                   <span class="font-semibold text-stone-800 text-sm">${escapeHtml(taskName)}</span>
                   ${freq ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${freq.badgeClass}">${freq.short}</span>` : ''}
                 </div>
-                <div class="text-xs text-stone-500 mt-0.5 flex items-center gap-2">
+                <div class="text-xs text-stone-500 mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                   <span><i class="fa-regular fa-calendar mr-1"></i>${formatDisplayDate(log.date)}</span>
                   ${log.time ? `<span><i class="fa-regular fa-clock mr-1"></i>${escapeHtml(log.time)}</span>` : ''}
                   <span>• ${isD ? 'Debbie' : 'Estuardo'}</span>
                 </div>
-                ${log.comment ? `
-                  <div class="mt-2 bg-amber-50/80 border border-amber-200/70 text-stone-700 text-xs px-3 py-2 rounded-xl inline-block">
-                    <i class="fa-regular fa-comment-dots text-amber-500 mr-1.5"></i>${escapeHtml(log.comment)}
+                ${comment ? `
+                  <div class="mt-2 bg-amber-50/80 border border-amber-200/70 text-stone-700 text-xs px-3 py-1.5 rounded-xl inline-block">
+                    <i class="fa-regular fa-comment-dots text-amber-500 mr-1.5"></i>${escapeHtml(comment)}
                   </div>
                 ` : ''}
               </div>
             </div>
 
-            <div class="flex items-center gap-1.5 self-end sm:self-center">
-              <button class="hist-edit-btn px-3 py-1.5 text-xs font-medium text-stone-600 hover:text-stone-900 hover:bg-stone-100 rounded-lg transition" data-log-id="${log.id}">
+            <div class="flex items-center gap-1 self-end sm:self-center">
+              <button class="hist-edit-btn px-2.5 py-1.5 text-xs font-medium text-stone-600 hover:text-stone-900 hover:bg-stone-100 rounded-lg transition" data-log-id="${log.id}">
                 <i class="fa-regular fa-pen-to-square mr-1"></i>Editar
               </button>
-              <button class="hist-del-btn px-2.5 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 rounded-lg transition" data-log-id="${log.id}" title="Eliminar registro">
+              <button class="hist-del-btn px-2.5 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 rounded-lg transition" data-log-id="${log.id}" title="Eliminar">
                 <i class="fa-regular fa-trash-can"></i>
               </button>
             </div>
@@ -1398,23 +1679,41 @@
       });
     }
 
-    // 5. Pestaña 4: Estadísticas y Configuración
-    function renderStatsAndConfig() {
+    // 5. Pestaña: Stats (Estadísticas y CSV)
+    function renderStats() {
       const monthLogs = getMonthLogs();
+      const countD = monthLogs.filter(l => l.person === 'D').length;
+      const countE = monthLogs.filter(l => l.person === 'E').length;
+      const total = countD + countE;
+
+      document.getElementById('stat-month-total').textContent = total;
+      document.getElementById('stat-pct-d').textContent = total ? `${Math.round((countD / total) * 100)}%` : '0%';
+      document.getElementById('stat-pct-e').textContent = total ? `${Math.round((countE / total) * 100)}%` : '0%';
+
+      // Día más activo
+      const byDay = {};
+      monthLogs.forEach(l => {
+        if (!l.date) return;
+        byDay[l.date] = (byDay[l.date] || 0) + 1;
+      });
+      const topDay = Object.entries(byDay).sort((a, b) => b[1] - a[1])[0];
+      document.getElementById('stat-best-day').textContent = topDay
+        ? `${formatDisplayDate(topDay[0])} (${topDay[1]})`
+        : 'Sin datos';
 
       // Desglose por frecuencia
       const freqContainer = document.getElementById('stats-freq-bars');
       let freqHtml = '';
-      Object.entries(FREQUENCIES).forEach(([key, freq]) => {
+      Object.values(FREQUENCIES).forEach((freq) => {
         const logsInFreq = monthLogs.filter(l => {
           const t = getTaskById(l.taskId);
-          return t && t.frequency === key;
+          return t && normalizeFrequency(t.frequency) === freq.key;
         });
         const dCount = logsInFreq.filter(l => l.person === 'D').length;
         const eCount = logsInFreq.filter(l => l.person === 'E').length;
-        const total = dCount + eCount;
-        const dPct = total === 0 ? 0 : Math.round((dCount / total) * 100);
-        const ePct = total === 0 ? 0 : 100 - dPct;
+        const sum = dCount + eCount;
+        const dPct = sum === 0 ? 0 : Math.round((dCount / sum) * 100);
+        const ePct = sum === 0 ? 0 : 100 - dPct;
 
         freqHtml += `
           <div>
@@ -1444,7 +1743,7 @@
       });
 
       const sortedTasks = [...state.tasks].sort((a, b) => (countsByTask[b.id] || 0) - (countsByTask[a.id] || 0));
-      const topTasks = sortedTasks.filter(t => countsByTask[t.id] > 0).slice(0, 5);
+      const topTasks = sortedTasks.filter(t => countsByTask[t.id] > 0).slice(0, 6);
       const zeroTasks = sortedTasks.filter(t => countsByTask[t.id] === 0);
 
       const maxCount = topTasks.length > 0 ? countsByTask[topTasks[0].id] : 1;
@@ -1454,11 +1753,11 @@
             const pct = Math.round((c / maxCount) * 100);
             return `
               <div class="flex items-center gap-3 text-xs">
-                <span class="w-40 truncate font-medium text-stone-700">${escapeHtml(t.name)}</span>
+                <span class="w-36 sm:w-44 truncate font-medium text-stone-700">${escapeHtml(t.name)}</span>
                 <div class="flex-1 h-2 bg-stone-100 rounded-full overflow-hidden">
                   <div class="h-full bg-stone-800 rounded-full" style="width:${pct}%"></div>
                 </div>
-                <span class="w-8 text-right font-bold text-stone-800">${c}</span>
+                <span class="w-7 text-right font-bold text-stone-800">${c}</span>
               </div>
             `;
           }).join('')
@@ -1467,41 +1766,73 @@
       document.getElementById('stats-zero-tasks').innerHTML = zeroTasks.length > 0
         ? zeroTasks.map(t => `<span class="text-xs px-2.5 py-1 rounded-lg bg-stone-100 text-stone-600">${escapeHtml(t.name)}</span>`).join('')
         : `<span class="text-xs text-emerald-600 font-medium">¡Todas las tareas tienen al menos un registro este mes!</span>`;
+    }
 
-      // Lista de Configuración de Tareas
-      const configList = document.getElementById('config-tasks-list');
-      configList.innerHTML = state.tasks.map(t => {
-        const freq = FREQUENCIES[t.frequency] || FREQUENCIES.diario;
-        return `
-          <div class="py-3 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="shrink-0 text-[10px] font-semibold px-2.5 py-0.5 rounded-full border ${freq.badgeClass}">${freq.short}</span>
-              <span class="text-sm font-medium text-stone-800 truncate">${escapeHtml(t.name)}</span>
+    // 6. Pestaña: Tareas (Gestión completa agrupada por frecuencia)
+    function renderTasksManager() {
+      const container = document.getElementById('config-tasks-list');
+      let html = '';
+
+      Object.values(FREQUENCIES).forEach(freq => {
+        const group = state.tasks.filter(t => normalizeFrequency(t.frequency) === freq.key);
+        if (group.length === 0) return;
+
+        html += `
+          <div class="rounded-xl border border-stone-200/80 overflow-hidden">
+            <div class="px-3.5 py-2 flex items-center justify-between text-xs font-bold" style="background-color:${freq.bg}; color:${freq.text};">
+              <span>${freq.label}</span>
+              <span>${group.length}</span>
             </div>
-            <div class="flex items-center gap-1 shrink-0">
-              <button class="cfg-edit-btn p-2 text-stone-500 hover:text-stone-900 hover:bg-stone-100 rounded-lg transition" data-id="${t.id}" title="Editar">
-                <i class="fa-regular fa-pen-to-square text-xs"></i>
-              </button>
-              <button class="cfg-del-btn p-2 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-lg transition" data-id="${t.id}" data-name="${escapeHtml(t.name)}" title="Eliminar">
-                <i class="fa-regular fa-trash-can text-xs"></i>
-              </button>
+            <div class="divide-y divide-stone-100 bg-white">
+              ${group.map((t, idx) => `
+                <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+                  <span class="text-sm font-medium text-stone-800 truncate">${escapeHtml(t.name)}</span>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button class="cfg-up-btn w-7 h-7 rounded-lg text-stone-400 hover:text-stone-800 hover:bg-stone-100 disabled:opacity-30 transition flex items-center justify-center" data-id="${t.id}" ${idx === 0 ? 'disabled' : ''} title="Subir">
+                      <i class="fa-solid fa-arrow-up text-[11px]"></i>
+                    </button>
+                    <button class="cfg-down-btn w-7 h-7 rounded-lg text-stone-400 hover:text-stone-800 hover:bg-stone-100 disabled:opacity-30 transition flex items-center justify-center" data-id="${t.id}" ${idx === group.length - 1 ? 'disabled' : ''} title="Bajar">
+                      <i class="fa-solid fa-arrow-down text-[11px]"></i>
+                    </button>
+                    <button class="cfg-edit-btn w-8 h-8 rounded-lg text-stone-500 hover:text-stone-900 hover:bg-stone-100 transition flex items-center justify-center" data-id="${t.id}" title="Editar nombre o frecuencia">
+                      <i class="fa-regular fa-pen-to-square text-xs"></i>
+                    </button>
+                    <button class="cfg-del-btn w-8 h-8 rounded-lg text-red-500 hover:text-red-700 hover:bg-red-50 transition flex items-center justify-center" data-id="${t.id}" data-name="${escapeHtml(t.name)}" title="Eliminar tarea">
+                      <i class="fa-regular fa-trash-can text-xs"></i>
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
             </div>
           </div>
         `;
-      }).join('');
+      });
 
-      configList.querySelectorAll('.cfg-edit-btn').forEach(btn => {
+      if (!html) {
+        html = `<p class="text-sm text-stone-400 text-center py-8">No hay tareas todavía. Crea la primera arriba.</p>`;
+      }
+
+      container.innerHTML = html;
+
+      container.querySelectorAll('.cfg-up-btn').forEach(btn => {
+        btn.addEventListener('click', () => reorderTask(btn.dataset.id, -1));
+      });
+      container.querySelectorAll('.cfg-down-btn').forEach(btn => {
+        btn.addEventListener('click', () => reorderTask(btn.dataset.id, 1));
+      });
+      container.querySelectorAll('.cfg-edit-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const task = getTaskById(btn.dataset.id);
           if (task) openTaskModal(task);
         });
       });
-
-      configList.querySelectorAll('.cfg-del-btn').forEach(btn => {
+      container.querySelectorAll('.cfg-del-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          openConfirmModal('Eliminar tarea', `¿Deseas eliminar "${btn.dataset.name}" de la lista de deberes?`, () => {
-            removeTask(btn.dataset.id);
-          });
+          openConfirmModal(
+            'Eliminar tarea',
+            `¿Deseas eliminar "${btn.dataset.name}"? Los registros pasados en el historial se conservarán.`,
+            () => removeTask(btn.dataset.id)
+          );
         });
       });
     }
@@ -1517,15 +1848,13 @@
       const subtitleEl = document.getElementById('modal-log-subtitle');
       const deleteBtn = document.getElementById('btn-delete-log');
 
-      // Poblar opciones de tareas
-      selectEl.innerHTML = state.tasks.map(t => `<option value="${t.id}">${escapeHtml(t.name)} (${FREQUENCIES[t.frequency]?.short || ''})</option>`).join('');
+      selectEl.innerHTML = state.tasks.map(t => `<option value="${t.id}">${escapeHtml(t.name)} (${getFreqInfo(t.frequency).short})</option>`).join('');
 
       document.getElementById('log-id').value = existingLog ? existingLog.id : '';
       document.getElementById('log-date').value = existingLog ? existingLog.date : (date || getTodayStr());
-      document.getElementById('log-time').value = existingLog ? (existingLog.time || '') : new Date().toTimeString().slice(0, 5);
-      document.getElementById('log-comment').value = existingLog ? (existingLog.comment || '') : '';
+      document.getElementById('log-time').value = existingLog ? (existingLog.time || '') : getCurrentTimeStr();
+      document.getElementById('log-comment').value = existingLog ? getLogComment(existingLog) : '';
 
-      // Limpiar o seleccionar radios
       document.querySelectorAll('input[name="log-person"]').forEach(r => {
         r.checked = existingLog ? (r.value === existingLog.person) : false;
       });
@@ -1538,15 +1867,11 @@
         subtitleEl.textContent = task ? task.name : '';
       } else {
         selectWrapper.classList.remove('hidden');
-        titleEl.textContent = 'Registrar Tarea Rápida';
-        subtitleEl.textContent = 'Selecciona la tarea, quién la hizo y la fecha';
+        titleEl.textContent = 'Registrar Tarea';
+        subtitleEl.textContent = 'Elige la tarea, quién la hizo y la fecha';
       }
 
-      if (existingLog) {
-        deleteBtn.classList.remove('hidden');
-      } else {
-        deleteBtn.classList.add('hidden');
-      }
+      deleteBtn.classList.toggle('hidden', !existingLog);
 
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -1571,18 +1896,11 @@
       const comment = document.getElementById('log-comment').value.trim();
 
       if (!personRadio) {
-        showToast('Selecciona quién completó la tarea', 'error');
+        showToast('Selecciona quién completó la tarea', { type: 'error' });
         return;
       }
 
-      await saveLog({
-        taskId,
-        person: personRadio.value,
-        date,
-        time,
-        comment
-      }, logId || null);
-
+      await saveLog({ taskId, person: personRadio.value, date, time, comment }, logId || null);
       closeLogModal();
     });
 
@@ -1600,7 +1918,7 @@
       document.getElementById('modal-task-title').textContent = task ? 'Editar Tarea' : 'Nueva Tarea del Hogar';
       document.getElementById('task-edit-id').value = task ? task.id : '';
       document.getElementById('task-name-input').value = task ? task.name : '';
-      document.getElementById('task-freq-input').value = task ? task.frequency : 'diario';
+      document.getElementById('task-freq-input').value = task ? normalizeFrequency(task.frequency) : 'diario';
       const modal = document.getElementById('modal-task');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -1626,19 +1944,19 @@
     });
 
     // ==========================================
-    // EXPORTAR CSV Y EVENTOS GLOBALES
+    // EXPORTAR CSV
     // ==========================================
-    document.getElementById('btn-export-csv').addEventListener('click', () => {
-      const monthLogs = getMonthLogs().sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-      if (monthLogs.length === 0) {
-        showToast('No hay registros en este mes para exportar', 'info');
+    function exportLogsToCsv(logsList, filename) {
+      const sorted = [...logsList].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+      if (sorted.length === 0) {
+        showToast('No hay registros para exportar', { type: 'info' });
         return;
       }
 
       const headers = ['Fecha', 'Hora', 'Tarea', 'Frecuencia', 'Persona', 'Comentario'];
-      const rows = monthLogs.map(l => {
+      const rows = sorted.map(l => {
         const t = getTaskById(l.taskId);
-        const freq = t ? (FREQUENCIES[t.frequency]?.label || '') : '';
+        const freq = t ? getFreqInfo(t.frequency).label : '';
         const personName = l.person === 'D' ? 'Debbie (D)' : 'Estuardo (E)';
         return [
           l.date || '',
@@ -1646,7 +1964,7 @@
           `"${(t ? t.name : 'Eliminada').replace(/"/g, '""')}"`,
           `"${freq}"`,
           `"${personName}"`,
-          `"${(l.comment || '').replace(/"/g, '""')}"`
+          `"${getLogComment(l).replace(/"/g, '""')}"`
         ].join(',');
       });
 
@@ -1655,46 +1973,43 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `deberes-hogar-${getMonthPrefix()}.csv`;
+      a.download = filename;
       a.click();
       URL.revokeObjectURL(url);
       showToast('Archivo CSV descargado');
+    }
+
+    document.getElementById('btn-export-csv-month').addEventListener('click', () => {
+      exportLogsToCsv(getMonthLogs(), `deberes-hogar-${getMonthPrefix()}.csv`);
+    });
+    document.getElementById('btn-export-csv-all').addEventListener('click', () => {
+      exportLogsToCsv(state.logs, `deberes-hogar-completo.csv`);
     });
 
+    // ==========================================
+    // EVENTOS GLOBALES
+    // ==========================================
     document.getElementById('btn-prev-month').addEventListener('click', () => {
       state.month--;
       if (state.month < 0) { state.month = 11; state.year--; }
+      state.matrixScrolledOnce = false;
       renderAll();
     });
 
     document.getElementById('btn-next-month').addEventListener('click', () => {
       state.month++;
       if (state.month > 11) { state.month = 0; state.year++; }
+      state.matrixScrolledOnce = false;
       renderAll();
     });
 
-    document.getElementById('btn-quick-add').addEventListener('click', () => {
-      openLogModal({ date: getTodayStr() });
-    });
+    document.getElementById('btn-quick-add').addEventListener('click', () => openLogModal({ date: getTodayStr() }));
+    document.getElementById('btn-fab-add').addEventListener('click', () => openLogModal({ date: getTodayStr() }));
 
-    // Pestañas
     document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.activeTab = btn.dataset.tab;
-        document.querySelectorAll('.tab-btn').forEach(b => {
-          b.classList.remove('border-stone-900', 'text-stone-900', 'font-semibold');
-          b.classList.add('border-transparent', 'text-stone-500', 'font-medium');
-        });
-        btn.classList.add('border-stone-900', 'text-stone-900', 'font-semibold');
-        btn.classList.remove('border-transparent', 'text-stone-500', 'font-medium');
-
-        document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
-        document.getElementById(`view-${state.activeTab}`).classList.remove('hidden');
-        renderAll();
-      });
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    // Filtros Matriz
     document.querySelectorAll('.freq-filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.filters.matrixFreq = btn.dataset.freq;
@@ -1709,15 +2024,14 @@
       renderMatrix();
     });
 
-    // Filtros Historial
     document.querySelectorAll('.hist-person-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.filters.histPerson = btn.dataset.person;
         document.querySelectorAll('.hist-person-btn').forEach(b => {
-          b.classList.remove('bg-white', 'text-stone-800', 'shadow-sm', 'font-semibold');
+          b.classList.remove('bg-white', 'text-stone-800', 'shadow-xs', 'font-semibold');
           b.classList.add('text-stone-600', 'font-medium');
         });
-        btn.classList.add('bg-white', 'text-stone-800', 'shadow-sm', 'font-semibold');
+        btn.classList.add('bg-white', 'text-stone-800', 'shadow-xs', 'font-semibold');
         btn.classList.remove('text-stone-600', 'font-medium');
         renderHistory();
       });
@@ -1733,8 +2047,10 @@
       renderHistory();
     });
 
-    // Arrancar la app
-    renderHeaderStats();
+    window.addEventListener('resize', () => renderHeaderStats());
+
+    // Arranque inicial
+    switchTab(state.activeTab);
     initFirebase();
   </script>
 </body>
